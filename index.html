@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>特效评审对照 · 普攻与大招</title>
 <style>
 :root{--ink:#152f38;--muted:#516c74;--soft:#6b8188;--paper:#fff;--sea:#006d64;--rose:#a43a27;--pale:#dff2eb;--edge:#dbe5e4;--bg:#eff4f3;--radius:14px;--num:'Segoe UI Variable','Segoe UI',Arial,sans-serif}
@@ -156,6 +156,78 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
 }
 @media(max-width:415px){.logo{display:none}.tab button{font-size:12px;padding:7px}.name .skill{font-size:12px}.name{gap:6px}.name h2{font-size:19px}h1{font-size:18px}.subtitle{font-size:10px}}
 @media(max-height:545px){.frame{height:auto;min-height:100vh}#review{min-height:490px}#roster,#center,#monitor{max-height:550px}}
+
+/* 修改跟进 */
+#bar{flex-wrap:wrap;gap:9px}.filters .search{flex:1 1 208px;min-width:155px;max-width:320px}.filters #modes{gap:6px}
+#progressFilter,.rvSelect{max-width:100%;font-size:13px;border:1px solid #c4d8d3;border-radius:9px;background:#fff;padding:7px 8px;color:var(--muted);min-height:36px}
+.follow{border-top:1px solid #dfebe8;margin-top:14px;padding-top:13px;cursor:default;font-size:14px}
+.rvActions,.rvMeta,.rvFoot,.rvHead,.rvToolbar,.rvLine,.rvItemHead{display:flex;align-items:center;gap:8px}
+.rvActions,.rvToolbar,.rvItemHead,.rvFoot{flex-wrap:wrap}
+.rvActions{gap:6px}.rvActions .rvSelect{margin-left:auto;cursor:pointer;font-weight:600}
+.rvButton,.rvX,.rvMinor,.rvLink,.rvPic{display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.5}
+.rvButton{min-height:36px;font-size:13px;color:#185954;border:1px solid #c7dcd7;border-radius:8px;padding:7px 12px;background:white;font-weight:600}
+.rvButton:hover{background:#f0faf7;border-color:#67a798}.rvButton svg{width:16px;height:16px}
+.rvButton.strong{background:#006d64;color:white;border-color:#006d64}.rvButton.strong:hover{background:#00544f}
+.rvButton.danger{color:#a33526;background:#ffefeb;border-color:#e9b5aa}
+.rvMinor{font-size:12px;color:#557178;padding:5px 3px}.rvMinor:hover{text-decoration:underline}
+.rvSelect[data-s="doing"],.rvPill[data-s="doing"]{color:#205e9b;background:#eaf3ff;border-color:#bed6ee}
+.rvSelect[data-s="verify"],.rvPill[data-s="verify"]{color:#925413;background:#fff4da;border-color:#efdbb1}
+.rvSelect[data-s="done"],.rvPill[data-s="done"]{color:#056859;background:#def4e9;border-color:#b3dece}
+.rvSelect[data-s="skip"],.rvPill[data-s="skip"]{color:#685783;background:#f0ebf6;border-color:#d8cbe7}
+.rvMeta{font-size:12px;color:var(--muted);margin-top:8px;gap:5px;flex-wrap:wrap}
+.rvLog{display:grid;gap:9px;margin-top:12px}
+.rvEntry{border-radius:9px;padding:10px 13px;background:#f5f8f8;line-height:1.65;font-size:14px}
+.rvEntry[data-kind=ref]{background:#f6f6f0}
+.rvEntry p{white-space:pre-wrap;word-break:break-word}.rvItemHead{font-size:12px;color:var(--muted);margin-bottom:4px;gap:6px}
+.rvItemHead b{color:#116c62}.rvEntry[data-kind=ref] b{color:#855b20}
+.rvItemHead time{margin-right:auto}.rvLink{font-size:13px;margin-top:5px;max-width:100%;word-break:break-all;text-align:left}
+.rvPic{display:block;max-width:100%;margin:5px 0;border-radius:8px;overflow:hidden}.rvPic img,.rvEntry video{display:block;max-height:185px;max-width:100%;margin-top:6px;border-radius:7px;object-fit:contain}
+.rvEntry video{background:#112c30;width:min(320px,100%)}.follow small{font-size:12px}
+#showProgress{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+#showProgress .pillCount{padding:2px 5px;border-radius:5px;background:#cce3dd;font:600 12px var(--num);color:#175d56}
+#guide .rvToolbar{margin-left:auto;gap:10px;white-space:nowrap}
+#guide #storeInfo{font-size:12px;color:var(--muted)}#guide .rvMinor{color:var(--sea);font-weight:600}
+#roster .tick{font-weight:600;color:var(--sea);margin-left:auto}.person .tick+.amt{margin-left:0}
+.rvModal{border:1px solid #cfe1db;border-radius:18px;box-shadow:0 28px 110px #13383935;color:var(--ink);width:min(540px,calc(100vw - 24px));padding:22px 25px;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain}
+.rvModal::backdrop{background:rgb(13 39 45 / .44)}.rvModal h2{font-size:21px;line-height:1.45}
+.rvHead{justify-content:space-between;margin-bottom:15px;align-items:flex-start}.rvHead small{color:var(--sea);font-weight:600}
+.rvX{font:400 26px/1 Arial;color:var(--muted);width:32px;height:32px;background:#eef4f3;border-radius:9px;flex-shrink:0}
+.rvField{display:grid;gap:6px;color:#324f55;font-size:13px;margin:13px 0;flex:1;min-width:0;font-weight:600}
+.rvField :is(textarea,input,select){color:var(--ink);line-height:1.65;font-family:inherit;font-weight:400;font-size:14px;background:#fff;border:1px solid #cbdad8;width:100%;border-radius:9px;padding:9px 11px;min-width:0}
+.rvField :is(textarea,input,select):focus{border-color:var(--sea);outline:2px solid #3fa18c24}
+.rvField textarea{resize:vertical;line-height:1.64;max-height:40vh;min-height:84px}
+.rvLine{gap:14px}.rvFoot{justify-content:flex-end;gap:8px;border-top:1px solid var(--edge);padding-top:15px;margin-top:10px}
+.rvFoot small{margin-right:auto;color:var(--muted);max-width:100%;overflow-wrap:anywhere}
+#editorErr,#backupStatus{font-size:13px;line-height:1.6;color:var(--muted)}#editorErr:not(:empty),#backupStatus.problem{color:var(--rose);margin:5px 0}
+#dropRef{padding:13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px dashed #b1d1ca;border-radius:10px;background:#f4faf8;color:var(--muted);font-size:13px}
+#dropRef.overRef{background:#dbf4e8;border-color:var(--sea)}
+#dropRef small{display:block;font-size:12px}
+#sample:not(:empty){width:100%;align-items:center;display:flex;flex-wrap:wrap;gap:10px;word-break:break-all}
+#sample img,#sample video{object-fit:contain;max-width:100%;max-height:130px;border-radius:7px}
+#viewer{width:fit-content;max-width:min(96vw,1450px);padding:14px}#viewer img{max-width:90vw;max-height:75vh;object-fit:contain;display:block;margin:auto;border-radius:7px}
+#confirmRemove{width:min(390px,90vw)}#confirmRemove p{margin:12px 0}
+#progressBox{width:min(800px,96vw)}
+#progressBox[open]{display:flex;flex-direction:column}
+#progressBox .rvHead{flex:none;margin-bottom:8px}
+#progressBox small,#backupStatus{color:var(--muted)}#backupStatus{margin:8px 0 0}
+#overview progress{display:block;accent-color:var(--sea);width:100%;height:10px;margin:7px 0}
+#overview .rvTotal{font-size:14px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.rvTotal b{font:600 23px/1.3 var(--num);color:var(--sea)}.rvTotal span{color:var(--muted);font-size:13px}
+#progressList{min-height:115px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;border-block:1px solid var(--edge);max-height:51vh}
+#progressList .rvJump{display:grid;align-items:center;grid-template-columns:minmax(85px,1fr) minmax(105px,2fr) minmax(70px,1.3fr) auto;text-align:left;gap:10px;width:100%;padding:11px 6px;border-bottom:1px solid #e5edeb;font-size:14px}
+.rvJump:hover{background:#f1f8f6}.rvJump small{font-size:12px}.rvPill{border-radius:6px;padding:4px 9px;font-size:12px;background:#eef3f2;color:var(--muted);font-weight:600}
+#progressBox .rvFoot{border:0;margin:0;padding-top:14px}
+#liveSave{position:fixed;z-index:25;inset:auto 12px 47px;margin:auto;max-width:min(92vw,540px);border-radius:9px;padding:11px 17px;background:#164a47;color:white;box-shadow:0 6px 21px #102d3040;font-size:14px;text-align:center;width:fit-content;pointer-events:none}
+#liveSave.bad{background:#962f24}
+@media(max-width:1290px){#bar{gap:7px}#modes{gap:6px}#found{display:none}.filter{padding:6px 10px}}
+@media(max-width:1000px){#modes{order:5;width:100%;flex-wrap:nowrap;overflow:auto;scrollbar-width:none}#bar{flex-wrap:wrap}#bar>.search{max-width:none}#progressFilter{margin-left:auto}}
+@media(max-width:790px){.filters .search{flex:1 1 120px;min-width:90px}#progressFilter{font-size:12px;max-width:38%;padding:5px}#modes{margin:0}#guide .rvToolbar{gap:4px}#guide #storeInfo{display:none}.tab button{min-width:0;padding:7px;font-size:12px}.rvActions .rvSelect{min-height:34px;font-size:13px}.rvActions .rvButton{padding:7px 9px}.rvModal{padding:18px 15px}.rvField :is(textarea,input,select){font-size:16px}#progressList .rvJump{grid-template-columns:1fr 1.3fr auto;gap:5px}.rvJump small{grid-column:1/3;grid-row:2}.rvJump .rvPill{grid-row:1/3;grid-column:3}#progressBox .rvFoot small{width:100%}#guide .long{display:none}#guide{gap:5px}#guide>span{font-size:10px}#guide .rvMinor{font-size:11px}}
+@media(max-width:560px){header .subtitle,.brand .logo,#showProgress .pillCount{display:none}.tab button{min-width:0;padding:7px 6px}.tab{gap:1px}header.row{min-height:53px;gap:4px}h1{font-size:16px;letter-spacing:0}#guide>span{max-width:calc(100% - 129px)}.rvFoot small{font-size:11px}.rvField{margin:9px 0}.rvLine{gap:9px}.rvHead{margin-bottom:10px}.rvActions{gap:5px}.rvActions .rvButton{font-size:12px;padding:6px 8px}.rvActions .rvSelect{padding:5px}.rvActions svg{width:14px;height:14px}}
+@media(max-width:370px){#guide>span{font-size:0}#guide>span b{font-size:11px}#guide>span:after{content:'必改'}#guide{justify-content:flex-end}#guide>span{display:none}.tab button{font-size:12px;padding:7px 5px}.rvActions .rvSelect{margin-left:0}h1{font-size:15px}}
+
+.rvModal [hidden]{display:none!important}.rvModal input,.rvModal select,.rvModal textarea{box-sizing:border-box}.rvEntry .rvItemHead span{max-width:50%;overflow-wrap:anywhere}.rvMinor,.rvButton{cursor:pointer}#cards .follow,.sheet[data-preview=true] .follow{cursor:default}.sheet[data-preview=true] .follow :where(button,select){cursor:pointer}.rvField span{overflow-wrap:anywhere}.rvField{min-width:0}.rvLine{display:flex;align-items:center}.rvLine select{min-height:40px}#showProgress:hover{background:#f5faf9}#cards .rvEntry,.rvLog{min-width:0;max-width:100%}.rvSelect{min-width:88px}#projectFilter .rvField{margin-block:8px}.rvField[hidden]{display:none!important}#review[hidden]{display:none!important}.frame header .tab{flex-shrink:0}.rvEntry .rvItemHead time{white-space:nowrap}
+@media(max-width:790px){.rvModal .rvFoot{gap:6px}.follow .rvActions .rvButton{flex-shrink:0}.rvActions .rvSelect{margin-left:auto}#bar .search{flex:1 1 155px}#bar>.search input{min-width:0}.rvModal .rvTotal span{font-size:12px}.rvToolbar{justify-content:flex-end}}
+
 </style>
 </head>
 <body>
@@ -166,11 +238,12 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
 <div><h1>特效评审对照</h1><div class="subtitle" id="subhead">普攻与大招</div></div>
 </div>
 <div class="counts" id="stats"></div>
-<nav class="tab" aria-label="内容"><button id="byRole" aria-pressed="true">逐人对照</button><button id="byTheme" aria-pressed="false">共性意见</button></nav>
+<nav class="tab" aria-label="内容"><button id="byRole" aria-pressed="true">逐人对照</button><button id="byTheme" aria-pressed="false">共性意见</button><button id="showProgress" aria-haspopup="dialog">修改进度 <span class="pillCount" id="countDone"></span></button></nav>
 </header>
 <div class="filters" id="bar">
-<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15.2 15.2 5 5"/></svg><input id="search" type="search" autocomplete="off" aria-label="搜索角色、技能或讨论内容" placeholder="搜索角色、技能或意见"></label>
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15.2 15.2 5 5"/></svg><input id="search" type="search" autocomplete="off" aria-label="搜索角色、技能、意见或参考" placeholder="搜索角色、技能、意见或参考"></label>
 <div class="wrap" id="modes"></div>
+<select id="progressFilter" aria-label="筛选修改进度" title="按修改进度和新增内容筛选"></select>
 <span id="found" aria-live="polite"></span>
 </div>
 <main id="review">
@@ -192,12 +265,45 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
 </main>
 <section id="themes" hidden><h2>共性意见</h2><p class="lead">按讨论中反复提到的问题归纳。带下划线的角色名可回到对应记录。</p><div id="themeList"></div></section>
 <footer id="guide"><span><b>10</b> 必改　6 及格，最好改　5 可改可不改<span class="long">　·　未报分的保留原意</span></span>
-<details><summary>对照说明</summary><div class="info">
+<div class="rvToolbar"><small id="storeInfo">保存在本机</small><button type="button" class="rvMinor" id="showBackup">导入 / 导出</button></div><details><summary>对照说明</summary><div class="info">
 <p>意见按角色在原片里的出场顺序整理。分数指修改等级，分数越高越需要改。红点表示该角色有单项 10 分。明确要改包含 10 分和口头明确要改的记录。未报分的条目没有推算分数。未定位表示暂时无法将具体发言归到这位角色。</p>
-<p>原片和录音使用各自的时间轴。原片按动作定位，录音包含暂停、回看和讨论，两者分开播放。录音时间前一项为文件起始时刻，后一项为文件内时段。</p>
+<p>在对应条目下补充意见、粘贴参考图或添加链接。修改进度里可以筛选并定位到具体问题。每个人的跟进保存在自己的浏览器里，导出后可发给同事导入合并。</p>
 <p>选择角色或修改等级后，可回看原速视频。录音时间标记可供回查。</p></div></details>
 </footer>
 </div>
+<dialog class="rvModal" id="editor" aria-labelledby="editorTitle">
+  <form id="editForm">
+    <div class="rvHead"><div><small id="locationHint"></small><h2 id="editorTitle"></h2></div><button class="rvX" type="button" data-dismiss aria-label="关闭">×</button></div>
+    <label class="rvField"><span id="wordLabel">修改意见</span><textarea id="words" rows="4" maxlength="4000" placeholder="哪里需要改？希望改成什么样？"></textarea></label>
+    <div id="refFields">
+      <label class="rvField">参考链接<input id="webref" type="url" maxlength="2048" placeholder="https://…" autocomplete="off" inputmode="url"></label>
+      <div id="dropRef">
+        <button id="browseRef" type="button" class="rvButton">选择参考图或视频</button>
+        <span>也可拖入文件或粘贴截图</span>
+        <input type="file" id="attach" hidden accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm">
+        <small>支持 PNG、JPG、WebP、GIF、MP4 和 WebM，单个文件最多 20 MB。</small>
+        <div id="sample"></div>
+      </div>
+    </div>
+    <div class="rvLine">
+      <label class="rvField">署名（可选）<input id="signature" maxlength="32" placeholder="姓名或昵称" autocomplete="off"></label>
+      <label class="rvField" id="setLabel">修改进度<select id="setPhase"></select></label>
+    </div>
+    <p id="editorErr" role="alert"></p>
+    <div class="rvFoot"><small id="saveHint">保存在此浏览器</small><button type="button" data-dismiss class="rvButton">取消</button><button id="saveItem" class="rvButton strong" type="submit">保存</button></div>
+  </form>
+</dialog>
+<dialog class="rvModal" id="progressBox" aria-labelledby="progressTitle">
+  <div class="rvHead"><div><small>逐项跟进</small><h2 id="progressTitle">修改进度</h2></div><button class="rvX" data-dismiss aria-label="关闭">×</button></div>
+  <div id="overview"></div>
+  <div class="rvLine" id="projectFilter"><label class="rvField">筛选进度<select id="trackerStatus"></select></label><label class="rvField">筛选内容<select id="trackerType"><option value="">全部记录</option><option value="changed">有跟进</option><option value="note">有新增意见</option><option value="ref">有参考</option><option value="hot">10 分必改</option></select></label></div>
+  <div id="progressList"></div>
+  <div class="rvFoot"><small id="savedWhere">只保存在此浏览器</small><button class="rvButton" id="incoming">导入合并</button><input type="file" id="backupFile" accept=".json" hidden><button class="rvButton strong" id="outgoing">导出记录</button></div>
+  <p id="backupStatus" role="status">导出包含新增意见、参考附件和进度。导入时按每条记录的更新时间合并。</p>
+</dialog>
+<dialog class="rvModal" id="viewer" aria-label="参考预览"><div class="rvHead"><h2>参考预览</h2><button class="rvX" data-dismiss aria-label="关闭">×</button></div><div id="largeMedia"></div></dialog>
+<dialog class="rvModal" id="confirmRemove" aria-labelledby="removePrompt"><h2 id="removePrompt"></h2><p>删除后，原评审内容仍可查看。</p><div class="rvFoot"><button type="button" class="rvButton" data-dismiss>取消</button><button id="removeEntry" class="rvButton danger">删除</button></div></dialog>
+<div id="liveSave" role="status" hidden></div>
 <script type="application/json" id="data">{"rows":[{"id":0,"name":"通用意见","skill":"跨角色","part":"修改等级口径","score":"未报分","issue":"数字表示这处有多需要修改。10 是必须改，6 是已及格但最好改，5 是可改可不改。","idea":"一招里的不同部件可以分开打分。有人意见不同，就把两种判断都留下。","video":"","rec":"16:29　02:43–03:05","note":"录音时码按每个原始文件从零起算。","end":0,"audioIndex":1,"startSec":163,"endSec":185},{"id":0,"name":"通用意见","skill":"跨角色","part":"受击与状态","score":"未报分","issue":"不少受击从脚下冒出来，很像角色获得了某种状态，没打到身上。","idea":"让爆点从实际碰到角色的位置冒出来。脚下的持续表现更适合交代状态。","video":"00:41.6","rec":"16:20　00:17–00:46","note":"片段举例为沙和尚普攻。录音说的是通病。","end":43.6,"audioIndex":0,"startSec":17,"endSec":46},{"id":0,"name":"通用意见","skill":"跨角色","part":"角色动作","score":"未报分","issue":"整个人大幅旋转、平移，看第一遍有动感，细看时手脚和局部没充分动起来。","idea":"评动作时要看角色局部怎么发力。只靠整个人转动、位移，容易把局部问题盖住。","video":"","rec":"16:20　00:48–01:24","note":"","end":0,"audioIndex":0,"startSec":48,"endSec":84},{"id":0,"name":"通用意见","skill":"跨角色","part":"状态图标辨识","score":"未报分","issue":"都觉得图标不好看。有人嫌不显眼，也有人觉得常驻状态不用太突出。","idea":"整体可偏暗，不同图标拉开明度，稍微跳出来即可。UI 或特效都能做，归属未定。","video":"00:54.0","rec":"16:29　00:22–01:09","note":"紧接青狮王。战斗界面后续还会调整。","end":57.2,"audioIndex":1,"startSec":22,"endSec":69},{"id":0,"name":"通用意见","skill":"跨角色","part":"通用状态特效","score":"10","issue":"燃烧很难看。通用状态出现太频繁，一处问题会在很多角色身上重复。","idea":"此次明确把通用 Buff 列为必改，AI 或手做都可以。治疗、护盾也在后面反复被点到。","video":"01:09.6","rec":"16:29　05:41–06:35","note":"回看金乌的燃烧。其他项目从 2 改到 6 的例子不计入本次等级。","end":72.8,"audioIndex":1,"startSec":341,"endSec":395},{"id":0,"name":"通用意见","skill":"跨角色","part":"通用治疗","score":"明确要改","issue":"唐三藏放完后的通用治疗反馈也需要处理。","idea":"并入通用状态一起改。","video":"01:14.8","rec":"16:29　08:53–09:10","note":"这段未另报数字，通用 Buff 总项为 10。","end":78,"audioIndex":1,"startSec":533,"endSec":550},{"id":0,"name":"通用意见","skill":"跨角色","part":"击打画风","score":"未报分","issue":"白色亮芯外包高饱和辉光的打法用得很广，容易有老网游感。有人担心它和偏平面、有水墨勾边的立绘不合。","idea":"单独试一版更贴近角色画法的击打。要不要统一换风格仍待议。","video":"02:38.0","rec":"16:42　34:18–34:56","note":"齐天大圣讨论中提出。","end":161.2,"audioIndex":2,"startSec":2058,"endSec":2096},{"id":0,"name":"通用意见","skill":"跨角色","part":"判断修改顺序","score":"未报分","issue":"同样的问题，常用卡和少上场的卡，影响不一样。哪怕不满意，也要考虑出场率和改动成本。","idea":"先把问题记全，再按修改必要性排。能局部替换、能复用旧版的可以先试。","video":"","rec":"16:42　08:09–08:55","note":"以木吒普攻为例。16:42 的 20:15 后再次提到按等级排序。","end":0,"audioIndex":2,"startSec":489,"endSec":535},{"id":0,"name":"通用意见","skill":"跨角色","part":"先看原速再细看","score":"未报分","issue":"第一遍想连续看完，先判断玩家能不能看懂。每次都暂停会打断第一印象。","idea":"再回看有疑问的动作，区分原速明显的问题与慢下来才看见的细节。","video":"","rec":"16:29　06:37–07:05","note":"评唐三藏时提出。","end":0,"audioIndex":1,"startSec":397,"endSec":425},{"id":0,"name":"通用意见","skill":"跨角色","part":"排期与分歧","score":"未报分","issue":"四十多个角色一起改，工作量很大。先把各项意见整理出来，再按修改重要程度往下排。","idea":"等级按单项保留。先提问题还是先权衡改法难度，讨论中两种思路都有。","video":"","rec":"16:42　20:04–20:30","note":"末段 16:42 的 43 分左右再谈到方案难度。原片实际是 40 位。","end":0,"audioIndex":2,"startSec":1204,"endSec":1230},{"id":1,"name":"奔波儿灞","skill":"寒渊击","part":"普攻与大招","score":"未定位","issue":"这位在原片中有完整演示。现有录音里没有能可靠单独归到这位的评价。","idea":"可回看原片，并参照通用意见。","video":"00:00.0","rec":"未定位","note":"开头直接谈到多人的受击和整体动作，无法据此逐人打分。","end":5.2,"audioIndex":-1,"startSec":0,"endSec":0},{"id":2,"name":"狐阿七","skill":"赤焰击","part":"普攻与大招","score":"未定位","issue":"这位在原片中有完整演示。现有录音里没有能可靠单独归到这位的评价。","idea":"可回看原片，并参照通用意见。","video":"00:05.2","rec":"未定位","note":"开头直接谈到多人的受击和整体动作，无法据此逐人打分。","end":10.4,"audioIndex":-1,"startSec":0,"endSec":0},{"id":3,"name":"降龙罗汉","skill":"天雷击","part":"普攻与大招","score":"未定位","issue":"这位在原片中有完整演示。现有录音里没有能可靠单独归到这位的评价。","idea":"可回看原片，并参照通用意见。","video":"00:10.4","rec":"未定位","note":"开头直接谈到多人的受击和整体动作，无法据此逐人打分。","end":15.6,"audioIndex":-1,"startSec":0,"endSec":0},{"id":4,"name":"千里眼","skill":"瘴风击","part":"普攻与大招","score":"未定位","issue":"这位在原片中有完整演示。现有录音里没有能可靠单独归到这位的评价。","idea":"可回看原片，并参照通用意见。","video":"00:15.6","rec":"未定位","note":"开头直接谈到多人的受击和整体动作，无法据此逐人打分。","end":20.8,"audioIndex":-1,"startSec":0,"endSec":0},{"id":5,"name":"灞波尔奔","skill":"霜刃击","part":"普攻与大招","score":"未定位","issue":"这位在原片中有完整演示。现有录音里没有能可靠单独归到这位的评价。","idea":"可回看原片，并参照通用意见。","video":"00:20.8","rec":"未定位","note":"开头直接谈到多人的受击和整体动作，无法据此逐人打分。","end":26,"audioIndex":-1,"startSec":0,"endSec":0},{"id":6,"name":"火牛妖","skill":"炎锋击","part":"普攻与大招","score":"未定位","issue":"这位在原片中有完整演示。现有录音里没有能可靠单独归到这位的评价。","idea":"可回看原片，并参照通用意见。","video":"00:26.0","rec":"未定位","note":"开头直接谈到多人的受击和整体动作，无法据此逐人打分。","end":31.2,"audioIndex":-1,"startSec":0,"endSec":0},{"id":7,"name":"伏虎罗汉","skill":"雷震击","part":"普攻与大招","score":"未定位","issue":"这位在原片中有完整演示。现有录音里没有能可靠单独归到这位的评价。","idea":"可回看原片，并参照通用意见。","video":"00:31.2","rec":"未定位","note":"开头直接谈到多人的受击和整体动作，无法据此逐人打分。","end":36.4,"audioIndex":-1,"startSec":0,"endSec":0},{"id":8,"name":"顺风耳","skill":"风卷击","part":"普攻与大招","score":"未定位","issue":"这位在原片中有完整演示。现有录音里没有能可靠单独归到这位的评价。","idea":"可回看原片，并参照通用意见。","video":"00:36.4","rec":"未定位","note":"开头直接谈到多人的受击和整体动作，无法据此逐人打分。","end":41.6,"audioIndex":-1,"startSec":0,"endSec":0},{"id":9,"name":"沙和尚","skill":"冰封三界","part":"大招浪带","score":"未报分","issue":"画面中间那条水带不知要表达什么。有人看成背景里的波涛，也有人以为要横扫全场。","idea":"先讲清是背景还是袭来的浪。讨论更倾向让水势扫过去。","video":"00:43.6","rec":"16:20　01:25–02:18","note":"按顺序和蓝色横向浪带推定。说话人也一度记混了旧需求的角色。","end":46.8,"audioIndex":0,"startSec":85,"endSec":138},{"id":9,"name":"沙和尚","skill":"冰封三界","part":"水潮接寒潮","score":"未报分","issue":"翻看需求时提到先过水潮、再由寒潮冰过去。现在的窄条承不住这层意思。","idea":"若保留这个思路，做整片大浪横扫，画面上方留出天空。","video":"00:43.6","rec":"16:20　02:39–03:13","note":"同属推定。原片能看到浪和冰系落点，旧需求表未附。","end":46.8,"audioIndex":0,"startSec":159,"endSec":193},{"id":10,"name":"雨师","skill":"行云布雨","part":"离位与横扫","score":"未报分","issue":"离开原位再扫一下，确实能吸引玩家看施法者，但动作本身还不够好看。","idea":"是否保留离位未定。保留的话，动作还要精修。","video":"00:46.8","rec":"16:20　03:20–03:54","note":"按前后顺序暂放雨师，也可能仍在讲沙和尚。没有点名。","end":52,"audioIndex":0,"startSec":200,"endSec":234},{"id":10,"name":"雨师","skill":"行云布雨","part":"浅色特效辨识","score":"未报分","issue":"缺一层能托住亮部的暗底，浅色融进环境，特效不突出。","idea":"让主体从环境里分出来，重点看底色与亮部的对比。","video":"00:46.8","rec":"16:20　03:53–04:22","note":"按顺序推定，雨师浅色水光作对照。也适用于其他浅底镜头。","end":52,"audioIndex":0,"startSec":233,"endSec":262},{"id":11,"name":"青狮王","skill":"冰吼震魄","part":"大招影响范围","score":"未报分","issue":"闪光比较多，有人觉得勉强能接受。另一人指出起手范围小，实际打出去却这么大，范围对不上。","idea":"回看狮影和挥刀覆盖的位置，对齐实际受击对象。","video":"00:54.0","rec":"16:20　04:23–04:50","note":"片中狮影与刀弧集中在中部，随后敌方六人跳字。","end":57.2,"audioIndex":0,"startSec":263,"endSec":290.2},{"id":11,"name":"青狮王","skill":"冰吼震魄","part":"接上段确认","score":"未报分","issue":"补录时明确点名青狮王，再次确认显示范围与实际受击不匹配。","idea":"与上一条是同一问题，未明确要求扩大还是缩小。","video":"00:54.0","rec":"16:29　00:03–00:23","note":"这是同一意见的第二处录音。","end":57.2,"audioIndex":1,"startSec":3,"endSec":23},{"id":12,"name":"小龙女","skill":"龙息冰爆","part":"普攻弹道","score":"明确要改","issue":"第一眼看不出飞出去的是什么，弹道像没有画完整。还问到了普攻为什么会黑屏。","idea":"倾向用旧版侧面龙头喷水炮的办法，龙头调整成侧面。","video":"00:57.2","rec":"16:29　01:09–01:48","note":"原片的明显压暗在转入大招后。黑屏保留为疑问，未确认是普攻故障。","end":59.2,"audioIndex":1,"startSec":69,"endSec":108},{"id":12,"name":"小龙女","skill":"龙息冰爆","part":"大招水球与拖尾","score":"未报分","issue":"三颗水球带的尾巴像绣球绑飘带，后面不少弹道也有这问题。","idea":"建议复用 X5 水球。有人记得两版略有不同，需对照旧素材。","video":"00:59.2","rec":"16:29　01:47–02:19","note":"","end":62.4,"audioIndex":1,"startSec":107,"endSec":139},{"id":13,"name":"白骨精","skill":"冰渊凝盾","part":"普攻小盾","score":"明确要改","issue":"小盾很西式，看不出白骨精的特点。","idea":"换掉这类盾。如果单独设计，造型要和白骨相关。","video":"01:02.4","rec":"16:29　02:20–02:45","note":"本段先说肯定改。03:48 回到同类盾时给 10，单独列在下条。","end":64.4,"audioIndex":1,"startSec":140,"endSec":165},{"id":13,"name":"白骨精","skill":"冰渊凝盾","part":"大招扇面","score":"7","issue":"身后的扇子和白骨没关系，原来记得是骨头配黑雾。","idea":"可保留展开的扇形，把扇骨、扇面往白骨意象改。","video":"01:04.4","rec":"16:29　03:10–03:48","note":"","end":67.6,"audioIndex":1,"startSec":190,"endSec":228},{"id":13,"name":"白骨精","skill":"冰渊凝盾","part":"同类盾的定级","score":"10","issue":"再次看到同样的盾，觉得造型太奇怪，明确说盾要改到 10 级。","idea":"并入通用盾一起换。","video":"01:02.4","rec":"16:29　03:47–03:57","note":"处在白骨精和金乌的切换点。此处给的是盾的等级，和扇面分开。","end":67.6,"audioIndex":1,"startSec":227,"endSec":237},{"id":14,"name":"金乌","skill":"太阳真火","part":"普攻小金乌","score":"10","issue":"鸟太小，一眼看不到金乌。调整起来也快。","idea":"把鸟做大，让原速下能看清轮廓。","video":"01:07.6","rec":"16:29　03:54–04:09","note":"按先普攻后大招的顺序归到普攻。与大招的圆盘分开。","end":69.6,"audioIndex":1,"startSec":234,"endSec":249},{"id":14,"name":"金乌","skill":"太阳真火","part":"大招红树背景","score":"5","issue":"红树和金乌的关系不明，但背景确实能抬高大招的档次，玩家也未必细看。","idea":"可以先留。若重画，再换成和金乌有关的场景。","video":"01:09.6","rec":"16:29　04:06–05:03","note":"","end":72.8,"audioIndex":1,"startSec":246,"endSec":303},{"id":14,"name":"金乌","skill":"太阳真火","part":"大招金盘与鸟","score":"7","issue":"大盘子飞出去，鸟形反而被压没了，整体比印象里的版本弱。","idea":"试着把盘改成色彩更丰富的大球，中间稍微留空，让鸟形显出来。","video":"01:09.6","rec":"16:29　05:00–05:44","note":"尾段的燃烧另归通用状态。","end":72.8,"audioIndex":1,"startSec":300,"endSec":344},{"id":15,"name":"唐三藏","skill":"慈悲渡生","part":"大招扇面与经文","score":"6","issue":"原速第一眼还行，回看又是扇子。原来设想的经文没有了。","idea":"经文不一定非补不可。既然要换扇子，背后可以展开经书或经文，托住莲花和人物。","video":"01:14.8","rec":"16:29　06:34–08:55","note":"收尾的通用治疗另列。","end":78,"audioIndex":1,"startSec":394,"endSec":535},{"id":16,"name":"牛魔王","skill":"魔牛平天","part":"大招挥斧与三人受击","score":"未报分","issue":"刀口看着只到一个人，三人却同时受击。有人能接受同时中招，但都觉得像普攻多砍了几个人。","idea":"赶进度就强化这一刀。人物稍往后退，让刀光延伸到受击处。原设想是从火焰山蓄势，劈出开山的一击。","video":"01:20.0","rec":"16:29　09:08–10:53","note":"画面中前排三人跳字。恢复整套火焰山演出未定。","end":83.2,"audioIndex":1,"startSec":548,"endSec":653},{"id":17,"name":"铁扇公主","skill":"回风渡厄","part":"芭蕉叶与治疗","score":"未报分","issue":"芭蕉叶飞的方向别扭，开头的东西也很难辨认。原来是挥扇产生一次治疗。","idea":"与牛魔王共用火焰山意象的想法仍在。有人提议局部加山景，但现有构图不好放，留待再议。","video":"01:25.2","rec":"16:29　11:03–12:15","note":"","end":88.4,"audioIndex":1,"startSec":663,"endSec":735},{"id":18,"name":"蝎子精","skill":"焚天灭世","part":"普攻第一印象","score":"未报分","issue":"第一眼有些犹豫，随即又觉得也能接受。","idea":"未展开讨论。","video":"01:28.4","rec":"16:29　12:14–12:22","note":"录音在提到蝎子精时中断，普攻归属按顺序推定。","end":90.4,"audioIndex":1,"startSec":734,"endSec":742.9},{"id":18,"name":"蝎子精","skill":"焚天灭世","part":"地裂与蝎钳／蝎尾","score":"5 / 6","issue":"从地面拔出来的思路可以，现版也勉强能接受。有人提 6，另一人最后更倾向 5。","idea":"让地裂往前延伸，再从裂缝猛地顶出一只更大的蝎钳。换成蝎尾也可以，两者未定。","video":"01:30.4","rec":"16:42　00:03–01:21","note":"分歧保留。5 表示可改可不改。","end":93.6,"audioIndex":2,"startSec":3,"endSec":81},{"id":19,"name":"金光圣母","skill":"雷泽天霖","part":"大招存在感","score":"9 / 必改","issue":"大招存在感太弱，有人看完才意识到刚才放的就是大招。","idea":"一方坚持必须改，另一方考虑到是橙卡给 9。保留不同意见，没有定下具体改法。","video":"01:35.6","rec":"16:42　01:25–02:04","note":"镜面出雷是画面定位线索。录音明确保留不同意见，未统一定成 10。","end":98.8,"audioIndex":2,"startSec":85,"endSec":124},{"id":20,"name":"白象王","skill":"雷锁镇魂","part":"巨锤与锁链","score":"8","issue":"锁链简陋，雷元素只附了一点。精巧的锁链和这位拿巨锤的角色不搭，立绘也没这个元素。","idea":"倾向重新设计，解决武器分量和雷属性表达。具体替代物未定。","video":"01:40.8","rec":"16:42　02:04–03:16","note":"按橙卡给 8。若是红卡会给 10 只是举例。","end":104,"audioIndex":2,"startSec":124,"endSec":196},{"id":21,"name":"李靖","skill":"天雷诛邪","part":"普攻宝塔贴图","score":"10","issue":"像把手上那座塔直接裁下来当贴图，完整度、精致度都不够。","idea":"单换一张更完整、更精致的塔图。这一项明确给 10。","video":"01:44.0","rec":"16:42　03:16–03:42","note":"","end":106,"audioIndex":2,"startSec":196,"endSec":222},{"id":21,"name":"李靖","skill":"天雷诛邪","part":"大招沙尘与塔","score":"未报分","issue":"塔周围一片像沙尘暴，塔本身也欠精致。看过旧版后都觉得原来的大招好。","idea":"倾向沿用旧版大招。圆形需要适配战场，讨论中认为局部超出画框也能接受。","video":"01:46.0","rec":"16:42　03:39–05:02","note":"旧版来自录音里的现场回看。大招没有另报分。","end":109.2,"audioIndex":2,"startSec":219,"endSec":302},{"id":22,"name":"金吒","skill":"雷暴天罚","part":"人物画面","score":"明确要改","issue":"指出这一位人物画面有点崩，需要重新调。","idea":"单列人物表现，未具体说明要改哪处。","video":"01:49.2","rec":"16:42　05:00–05:12","note":"紧接李靖、金吒之间，按播放顺序推定。没有给普攻特效打分。","end":111.2,"audioIndex":2,"startSec":300,"endSec":312},{"id":22,"name":"金吒","skill":"雷暴天罚","part":"大招雷与斩击","score":"≥9","issue":"现在的雷太乱，远没有旧版帅。旧版像次元斩，大家觉得可以复用。","idea":"沿用旧版刀光，按新视角重排斩击位置。一方担心适配，另一方认为调位置就能解决。","video":"01:51.2","rec":"16:42　05:12–06:31","note":"口头为至少 9。","end":114.4,"audioIndex":2,"startSec":312,"endSec":391},{"id":23,"name":"雷震天尊","skill":"雷影瞬杀","part":"普攻","score":"可保留","issue":"普普通通，但看下来好像不用改。","idea":"先保留。","video":"01:54.4","rec":"16:42　06:29–06:45","note":"","end":116.4,"audioIndex":2,"startSec":389,"endSec":405},{"id":23,"name":"雷震天尊","skill":"雷影瞬杀","part":"大招与背景","score":"未报分","issue":"大招很简陋，背后的背景连烘托档次的作用都没起到。","idea":"尽可能沿用原版两道刀光打过去的表现。","video":"01:56.4","rec":"16:42　06:45–07:27","note":"“十分简陋”是形容，没有报 10 分。","end":119.6,"audioIndex":2,"startSec":405,"endSec":447},{"id":24,"name":"木吒","skill":"风瘴侵魂","part":"普攻挥棍","score":"5","issue":"像把一张图片挪了一下，没打出轻松写意的棍法。地上冒出的东西看不出用途，甚至让人以为挂了减益。","idea":"理想是抡圆了打，或手里转几圈棍再出手。考虑快出和橙卡较少上阵，暂放后面，有余力再细调。","video":"01:59.6","rec":"16:42　07:25–08:55","note":"评分考虑了赶进度和预计出场率。","end":121.6,"audioIndex":2,"startSec":445,"endSec":535},{"id":24,"name":"木吒","skill":"风瘴侵魂","part":"大招分身","score":"8","issue":"现状像化成一阵清风。回忆需求时先说三道龙卷，随后更正为分身。","idea":"沿用原先的三个法相分身去攻击目标，本体保留风系特效。改动量接近重做。","video":"02:01.6","rec":"16:42　08:55–09:48","note":"","end":124.8,"audioIndex":2,"startSec":535,"endSec":588},{"id":25,"name":"猪八戒","skill":"罡风碎岳","part":"普攻护盾","score":"10","issue":"现有盾要换，旧版盾已经很好。","idea":"直接沿用原版盾。等级在同段 10:50–11:19 确认。","video":"02:04.8","rec":"16:42　10:47–11:20","note":"单独换盾的分数。横耙和人物动作另评 5。","end":126.8,"audioIndex":2,"startSec":647,"endSec":680},{"id":25,"name":"猪八戒","skill":"罡风碎岳","part":"横耙动作","score":"5","issue":"动作补上会更好，但原画手里已经有耙，再叠一个特效耙会打架。","idea":"去掉多余的耙，用角色手里的耙横过来，身体稍动，再出盾。动作细节可选。","video":"02:04.8","rec":"16:42　10:00–11:20","note":"这段最后再次明确盾为 10，动作是 5。","end":126.8,"audioIndex":2,"startSec":600,"endSec":680},{"id":25,"name":"猪八戒","skill":"罡风碎岳","part":"大招多次打击","score":"9","issue":"现在只有一下。原先左右轮流耙几下，最后竖着重打一耙，节奏更好。","idea":"倾向恢复旧版多段耙击，按现有站位调整，手里的耙也要跟着切方向。","video":"02:06.8","rec":"16:42　11:22–12:07","note":"","end":130,"audioIndex":2,"startSec":682,"endSec":727},{"id":26,"name":"玉兔精","skill":"月影千袭","part":"人物比例与道具","score":"未报分","issue":"比例要微调。扇子又出现了，单看有人觉得能接受，放在整套里确实太多。","idea":"可从手里小杵、捣桂花找角色特征。捣桂花由合体技联想到，并未定为本招方案。","video":"02:10.0","rec":"16:42　12:07–13:03","note":"录音随后重新确认了普攻与大招的分界。","end":135.2,"audioIndex":2,"startSec":727,"endSec":783},{"id":26,"name":"玉兔精","skill":"月影千袭","part":"粉色扇面与月影","score":"6","issue":"整片粉糊在一起，扇子下边那团东西也看不懂。看着不舒服，但重设计成本高，暂时没有好方案。","idea":"可试原版一轮月影加风，月亮只留淡虚影，把更隆重的月亮留给嫦娥。方案待定。","video":"02:12.0","rec":"16:42　13:05–15:32","note":"6 是现阶段取舍。找到简单改法后可能升到 9，尚未改分。","end":135.2,"audioIndex":2,"startSec":785,"endSec":932},{"id":26,"name":"玉兔精","skill":"月影千袭","part":"配色与亮点","score":"明确要改","issue":"粉嫩符合角色，问题在于颜色混成一片。也能理解对方想让技能亮闪闪的。","idea":"保留粉色方向，先把各块颜色分开。兼顾亮点，不必照搬旧版的低调处理。","video":"02:12.0","rec":"16:42　15:35–16:12","note":"沿用整招 6 的讨论背景，调色没有另报数字。","end":135.2,"audioIndex":2,"startSec":935,"endSec":972},{"id":27,"name":"风伯","skill":"黄风蔽日","part":"普攻风线","score":"未报分","issue":"风像一条钢丝飞过去，不太对劲。考虑只是普攻，愿意放低优先级。","idea":"回看旧版的小风团和风线，未定具体改法。","video":"02:15.2","rec":"16:42　16:20–17:24","note":"","end":137.2,"audioIndex":2,"startSec":980,"endSec":1044},{"id":27,"name":"风伯","skill":"黄风蔽日","part":"大招龙卷风","score":"≥9","issue":"当前龙卷不好看，回忆旧版外包做的效果反而还可以。","idea":"倾向搬回原大招，略调布局。预计成本不高。","video":"02:17.2","rec":"16:42　17:23–18:18","note":"先前说“可以沿用”指回看的旧效果。","end":140.4,"audioIndex":2,"startSec":1043,"endSec":1098},{"id":28,"name":"青霞仙子","skill":"霞光万刃","part":"普攻挥刀","score":"未报分","issue":"这一刀黏黏的，动作不够干脆。","idea":"如果没有时间细调，可以先试整体加速。","video":"02:20.4","rec":"16:42　18:19–18:41","note":"","end":142.4,"audioIndex":2,"startSec":1099,"endSec":1121},{"id":28,"name":"青霞仙子","skill":"霞光万刃","part":"动作与特效对齐","score":"未报分","issue":"Spine 动作调整后，担心刀光和动作的时点对不上。","idea":"后续要和开发确认动作、AI 调整和特效之间怎么对齐。","video":"02:20.4","rec":"16:42　18:39–19:23","note":"讨论的是后续配合风险，没有确认已经出错。","end":142.4,"audioIndex":2,"startSec":1119,"endSec":1163},{"id":28,"name":"青霞仙子","skill":"霞光万刃","part":"大招飞剑","score":"8","issue":"第一眼看不出飞出去的是什么。旧版飞剑给人的印象更好。","idea":"沿用旧版飞剑，风旋或剑的漩涡云绕人物展开，按当前站位适配。","video":"02:22.4","rec":"16:42　19:20–20:05","note":"","end":145.6,"audioIndex":2,"startSec":1160,"endSec":1205},{"id":29,"name":"嫦娥","skill":"广寒羽衣曲","part":"普攻三盏灯","score":"8","issue":"三盏灯太像，金黄色显土。灯本身勉强可以，弹得也够快。","idea":"先改金黄色。有人建议三盏灯的颜色略有区别，另一方未确定效果，留作尝试。","video":"02:25.6","rec":"16:42　20:30–21:23","note":"","end":147.6,"audioIndex":2,"startSec":1230,"endSec":1283},{"id":29,"name":"嫦娥","skill":"广寒羽衣曲","part":"月亮入场与兔子","score":"未报分","issue":"有人觉得月亮突然冒出来很怪，也有人能理解是玉兔绕一圈带出月亮。对兔子造型和外围太抢眼都不满意。","idea":"重点放在玉兔造型、运动和月亮如何接上。","video":"02:27.6","rec":"16:42　21:23–22:31","note":"这一处跨 4.1 和 4.2，原录音连续。大招主问题的评分见后。","end":150.8,"audioIndex":2,"startSec":1283,"endSec":1351},{"id":29,"name":"嫦娥","skill":"广寒羽衣曲","part":"月上的楼群","score":"最多 3–4","issue":"月上是一片普通古建，没看出月宫，但很少有人会盯住细看。","idea":"换成月宫的优先级很低，先不动也行。","video":"02:27.6","rec":"16:42　23:13–24:01","note":"口头先说 3 以下，后说最多 3、4，未定单一分数。","end":150.8,"audioIndex":2,"startSec":1393,"endSec":1441},{"id":29,"name":"嫦娥","skill":"广寒羽衣曲","part":"大招主体","score":"10","issue":"玉兔像早年网游吉祥物，运动生硬，外围装饰抢眼。红将出场频繁，主要问题必须解决。","idea":"先保留现有内容、调色、改兔子造型，让它沿柔和弧线跳跃。删外围、背后生桂枝托月是另一备选。","video":"02:27.6","rec":"16:42　23:58–25:51","note":"本项的 10 不含换建筑或单独重做末击。","end":150.8,"audioIndex":2,"startSec":1438,"endSec":1551},{"id":29,"name":"嫦娥","skill":"广寒羽衣曲","part":"最后一下","score":"\u003c5","issue":"单看最后一下不漂亮，但原速很快，能过去。","idea":"可以后放。","video":"02:27.6","rec":"16:42　25:49–26:11","note":"与大招主体分开判定。","end":150.8,"audioIndex":2,"startSec":1549,"endSec":1571},{"id":30,"name":"敖丙","skill":"东溟玄冰镇","part":"普攻冰刃与冻结","score":"4","issue":"对“一竖排”的理解一度有分歧。确认这里与 X5 的排法不同后，认可飞冰指向能说明目标。人物缺少发号施令的力量感，飞冰也不够好看。","idea":"冰刃一闪就过，可以后排。若细改，冻结可以从脚底向上长，或让全身材质变色。加伴飞小龙太复杂。","video":"02:30.8","rec":"16:42　26:11–30:17","note":"原片仅核对了冰刃方向和受击画面。通用冰冻能否复用仍待确认。","end":152.8,"audioIndex":2,"startSec":1571,"endSec":1817},{"id":30,"name":"敖丙","skill":"东溟玄冰镇","part":"大招蛟龙","score":"6","issue":"足够热闹，第一眼有气势，也有人觉得像《斗罗大陆》那类游戏。","idea":"整体内容已很丰富，能接受，修改可以后排。","video":"02:32.8","rec":"16:42　30:14–31:04","note":"","end":156,"audioIndex":2,"startSec":1814,"endSec":1864},{"id":31,"name":"齐天大圣","skill":"万影踏乾坤","part":"筋斗云与起棍","score":"未报分","issue":"脚下的云像莲花或托盘，背后还有一个盘。云拐来拐去，整体快而乱，起棍蓄力不脆，后面拍棍还行。","idea":"先试去掉背后的盘，重画脚下的云。挥一圈棍蓄力，再乘云打过去。更好的云形还未定。","video":"02:36.0","rec":"16:42　31:04–33:43","note":"","end":158,"audioIndex":2,"startSec":1864,"endSec":2023},{"id":31,"name":"齐天大圣","skill":"万影踏乾坤","part":"大招分身与击打","score":"≥8","issue":"转场显得丰富，但像插了一段播片，云乱甩，棒尾风格不合。旧版拔毫毛分身更有记忆点。","idea":"备选是先拔毫毛，不同姿态的分身从不同方向依次冲出，打一棍再收。直接复制同一动作会廉价，方案未定。","video":"02:38.0","rec":"16:42　33:41–38:07","note":"整体击打至少 8，最后两片单独评 10。","end":161.2,"audioIndex":2,"startSec":2021,"endSec":2287},{"id":31,"name":"齐天大圣","skill":"万影踏乾坤","part":"末击两片红光","score":"10","issue":"末尾飞出的两片像香肠，现有淡光晕反而好看。","idea":"直接删两片也可以。若重画，改成金色或红色的圆形迸射，把中心上移，从中间向四周散开。","video":"02:39.5","rec":"16:42　38:07–39:03","note":"","end":161.2,"audioIndex":2,"startSec":2287,"endSec":2343},{"id":32,"name":"哪吒","skill":"业火三尖枪","part":"普攻风火轮","score":"明确要改","issue":"回看后认可打完回弹的硬劲。轮子和拖尾不好看，而且轮子套住人后才撤。","idea":"轮形重新做，拖尾要换。轮缘刚碰到头或胸就回弹，让受力点清楚。","video":"02:41.2","rec":"16:42　39:02–40:58","note":"两次普攻分别标攻击、回血。讨论里对旧 X5 拼装感的回忆未套给本版。","end":165.2,"audioIndex":2,"startSec":2342,"endSec":2458},{"id":32,"name":"哪吒","skill":"业火三尖枪","part":"大招攻击与回血","score":"明确要改","issue":"起初以为播重复了，得知是不同分支后，觉得回血那一下明显太空，和攻击的分量差太多。","idea":"回血至少补一股焰流或一道光柱，声势接近攻击分支。","video":"02:45.2","rec":"16:42　41:08–41:57","note":"原片 02:45.2 开始大招攻击，02:48.4 切大招回血。","end":171.6,"audioIndex":2,"startSec":2468,"endSec":2517},{"id":33,"name":"紫霞仙子","skill":"紫青春雷剑","part":"大招花瓣与人物","score":"6","issue":"花本身可以。固定表情配上频繁移动，像僵着脸跳舞，两人都觉得尴尬。","idea":"可以试着减少动作、让人物相对静一点。怎么改没想定，先记 6。","video":"02:53.6","rec":"16:42　41:57–43:38","note":"按花瓣、莲花与顺序推定，未叫名字。末段另谈如何给难改的方案排优先级。","end":176.8,"audioIndex":2,"startSec":2517,"endSec":2618.874},{"id":34,"name":"杨戬","skill":"斗枢怒宵雷","part":"放大武器与突刺","score":"10","issue":"第一眼像抄起大剪刀冲过去。认出是武器放大后，觉得思路可以，主要是形状怪，刺得太拖。","idea":"保留放大武器，改叉头轮廓，整个突刺加快。旧版两道落雷只是回忆。","video":"02:56.8","rec":"17:29　01:00–01:56","note":"片中蓝金叉头在 02:57.7 左右刺向中排。","end":178.8,"audioIndex":3,"startSec":60,"endSec":116},{"id":34,"name":"杨戬","skill":"斗枢怒宵雷","part":"天眼与雷电炮","score":"10","issue":"炮不够好看，斜射让人一时看不懂打谁。也有人觉得黑罩减轻了干扰，方向并非最大问题。","idea":"倾向小改。优化眼睛，挪到身后向前平射，保留原炮。炮芯可试黑色，受击也需要修。","video":"02:58.8","rec":"17:29　01:54–04:05","note":"画面从左上往右下斜射，实际中排两人跳字。10 指修改必要性，改动量预计不大。","end":182,"audioIndex":3,"startSec":114,"endSec":245},{"id":35,"name":"大鹏王","skill":"垂天风袭斩","part":"普攻与立绘","score":"未报分","issue":"开头看着还行，另外提到立绘比例有问题。","idea":"立绘比例单独处理。","video":"03:02.0","rec":"17:29　04:04–04:38","note":"","end":184,"audioIndex":3,"startSec":244,"endSec":278},{"id":35,"name":"大鹏王","skill":"垂天风袭斩","part":"大招飞鸟与俯冲","score":"10","issue":"前面飞过的燕子意义不明，俯冲打到前排三人要回看才清楚。旧版展翅层次更丰富，同批和杨戬、悟空比也明显降档。","idea":"明确去掉开头飞过的燕子。整体怎么补回气势还没想定，先记问题。","video":"03:04.0","rec":"17:29　04:10–06:16","note":"先说等级不高，约 06:05 最终报 10。未敲定整套恢复旧版。","end":187.2,"audioIndex":3,"startSec":250,"endSec":376},{"id":36,"name":"后羿","skill":"后羿射日箭","part":"普攻三箭","score":"未报分","issue":"现在的移动方式像把箭召过来，立绘附加效果和人物比例也显得不统一。","idea":"倾向沿用旧版三发箭。站桩仰射，或跃到高处往下瞄。人物附加效果可去掉。","video":"03:07.2","rec":"17:29　06:15–07:20","note":"","end":189.2,"audioIndex":3,"startSec":375,"endSec":440},{"id":36,"name":"后羿","skill":"后羿射日箭","part":"大招背后太阳","score":"明确要改","issue":"大招的新思路可以接受，但背后先挂一个太阳，接着又射太阳，像在保护它。","idea":"只删背后的太阳。除非能马上变得更精彩，不必为了讲全典故再加戏。","video":"03:09.2","rec":"17:29　07:20–08:50","note":"","end":192.4,"audioIndex":3,"startSec":440,"endSec":530},{"id":36,"name":"后羿","skill":"后羿射日箭","part":"箭雨与落地反馈","score":"10","issue":"落地是一堆不知道是羽毛还是箭雨的东西，前面已经反复用过，形状也不好看。","idea":"按风蚀伤害重做有辨识度的风系落地反馈。","video":"03:09.2","rec":"17:29　08:49–09:39","note":"10 在讨论落地后报出，按就近内容记录，未给普攻单独套分。","end":192.4,"audioIndex":3,"startSec":529,"endSec":579},{"id":37,"name":"太白","skill":"长庚诛邪剑","part":"剑的造型与贴图","score":"10","issue":"剑数量多，贴图太像网游，看不出星穹元素，和角色气质不合。","idea":"先换剑的贴图和造型。单独这一项明确给 10。","video":"03:14.4","rec":"17:29　10:57–12:00","note":"","end":197.6,"audioIndex":3,"startSec":657,"endSec":720},{"id":37,"name":"太白","skill":"长庚诛邪剑","part":"整套演出","score":"7–8","issue":"刺客定位让人意外，现有演出和原来设想的挥毫、星穹意象差得远。整套改动会牵连很多内容。","idea":"可以多试几版。挥毫后出现带星穹元素的分身，从目标背后攻击，是提过的一个方向。","video":"03:12.4","rec":"17:29　09:38–12:20","note":"先给 8，又说七八分。旧版核爆和黑白闪是回忆，并未要求照搬。","end":197.6,"audioIndex":3,"startSec":578,"endSec":740},{"id":38,"name":"灵吉菩萨","skill":"飞龙镇风杖","part":"普攻","score":"可保留","issue":"有点藏拙，但原速看能过去。","idea":"暂时接受。","video":"03:17.6","rec":"17:29　12:20–12:51","note":"","end":199.6,"audioIndex":3,"startSec":740,"endSec":771},{"id":38,"name":"灵吉菩萨","skill":"飞龙镇风杖","part":"龙身、龙头与朝向","score":"明确要改","issue":"前面还行，龙身粗细像泥鳅，龙头风格和运动朝向不符。几条龙长得像反而是次要问题。","idea":"先修龙身和龙头朝向。可试虚灵龙头，只露一截，或减成一条，避免画满全身再做动态。方案未定。","video":"03:19.6","rec":"17:29　12:32–15:15","note":"有人指出一条应朝下，另一条可能应向左。这是现场判断。","end":202.8,"audioIndex":3,"startSec":752,"endSec":915},{"id":39,"name":"孟婆","skill":"忘川寒魂引","part":"弹道与受击","score":"未报分","issue":"弹道初看还凑合，水滴呆板，和后面的紫红色花状受击接不上。","idea":"要么去掉水系表现，要么让水和后面的受击自然衔接。","video":"03:22.8","rec":"17:29　15:14–16:33","note":"紫红色是否为彼岸花是录音里的猜测。","end":204.8,"audioIndex":3,"startSec":914,"endSec":993},{"id":39,"name":"孟婆","skill":"忘川寒魂引","part":"大招泼水","score":"未报分","issue":"一团水像史莱姆一样掠过去，没有流体感。对旧版的华丽度也不满意。","idea":"设想从高处往下流，上端固定，碰到阻挡后溅出、泼到对手身上。只先记方向，尚未定案。","video":"03:24.8","rec":"17:29　16:31–17:36","note":"","end":208,"audioIndex":3,"startSec":991,"endSec":1056},{"id":40,"name":"弥勒佛","skill":"弥勒降魔掌","part":"佛珠与橙黄底","score":"5","issue":"串珠放在橙黄底上顺眼些，下面一团仍有些僵，饱和度高，珠子也怪。有人怀疑视频压缩损失了细节。","idea":"先看原素材。精度够就保留或略降饱和度，换珠子是备选。","video":"03:28.0","rec":"17:29　17:34–19:00","note":"码率影响只是讨论中的推测。","end":210,"audioIndex":3,"startSec":1054,"endSec":1140},{"id":40,"name":"弥勒佛","skill":"弥勒降魔掌","part":"大招残留盾图标","score":"10","issue":"大招演出里还挂着盾图标，现场认为是 Bug。","idea":"去掉演出中不应出现的盾图标。","video":"03:30.0","rec":"17:29　18:55–19:25","note":"普攻已挂盾，切进大招仍可见。仅凭视频无法确认代码原因。","end":213.2,"audioIndex":3,"startSec":1135,"endSec":1165},{"id":40,"name":"弥勒佛","skill":"弥勒降魔掌","part":"掌击、莲花与受击","score":"8","issue":"莲花很僵，掌落下后的受击不好看。因为是即将上线的新角色，整体值得优先处理。","idea":"提议掌拍下后出一道震荡光环，把莲花撑开，表现绽放。","video":"03:30.0","rec":"17:29　19:00–20:15","note":"这是大招整体等级。盾图标另列 10。","end":213.2,"audioIndex":3,"startSec":1140,"endSec":1215}],"themes":[{"title":"最先改共用效果","body":"燃烧、通用治疗、护盾多次出现，一处不合适就会在多张卡上重复。通用状态特效给到 10。常驻小图标的显眼程度另有分歧，可以整体偏暗、彼此拉开明度。","proof":"白骨精、猪八戒的盾，金乌的燃烧，唐三藏的治疗。"},{"title":"打到谁要看得懂","body":"爆点从脚底冒出来像加状态。挥刀和光束的方向、铺开的范围、最后跳字的目标要能对上。看不懂打谁，闪光再多也盖不住问题。","proof":"青狮王看着只扫一小片，牛魔王像只砍一人，杨戬的斜射容易误导。"},{"title":"让人物真的出手","body":"整张人物位移、旋转，能吸引视线，但手脚和武器没跟上就显得僵。挥刀和突刺要脆，碰到目标就给反馈，多段攻击要有轻重。","proof":"木吒要有抡棍的动作，哪吒轮缘碰到人就弹回，猪八戒最后一耙重打。"},{"title":"一眼认出是哪位","body":"几个人都拿相似的扇面、盾、拖尾和背景，角色特征被淹没。沿用结构可以，换成与角色、武器或故事有关系的元素更有价值。","proof":"白骨精用骨扇，唐三藏可用经书，后羿去掉身后多余的太阳。"},{"title":"亮得有主次","body":"该亮的部分要读得出来，浅底要有暗色衬托，主体不能被光盘或配色糊住。白芯配高饱和外发光是否适合水墨勾边立绘，还要试。","proof":"金乌的鸟被盘遮住，玉兔精通体粉，嫦娥的金黄和玉兔太抢。"},{"title":"大招要有分量","body":"第一遍按原速看。有的大招像普攻多打几个人，有的像播完一段片却没打实。同一招有攻击、回血两个版本时，两边分量也要能比。","proof":"金光圣母容易错过大招，哪吒回血偏空，齐天大圣收尾削弱了击打。"},{"title":"好用的旧版先试","body":"认可旧版时，优先考虑搬回来按当前站位调整。视角换了，刀光位置、圆形覆盖和 Spine 动作仍要再看。旧版优劣来自现场讨论。","proof":"李靖、金吒、雷震天尊、猪八戒、风伯、青霞仙子都谈到复用。"},{"title":"分数给到具体问题","body":"通用程度、卡的出场频率、上线时间、工期都会影响修改必要性。10 分可能只要换一张图。想法还没定时，先留问题，不把试做方案记成定案。","proof":"太白单换剑 10，整套 7–8。弥勒佛残留盾 10，大招整体 8。"}],"files":[null,null,null,null,"./skills-hd-01.mp4","./skills-hd-02.mp4","./skills-hd-03.mp4"],"videoParts":[{"source":4,"start":0,"end":72.8},{"source":5,"start":72.8,"end":145.6},{"source":6,"start":145.6,"end":213.2}]}</script>
 <script>(function app(){
   'use strict';
@@ -256,7 +362,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     if(!person.skill&&r.skill)person.skill=r.skill;
   });
   const ordered=Array.from(people.values()).sort((a,b)=>a.id-b.id);
-  const initial=ordered.find(p=>p.name==='青狮王'&&p.records.some(r=>clip(r.i,'audio')&&clip(r.i,'video')))||ordered.find(p=>p.id&&p.records.some(r=>clip(r.i,'audio')&&clip(r.i,'video')))||ordered[0];
+  const initial=ordered.find(p=>p.name==='青狮王'&&p.records.some(r=>clip(r.i,'video')))||ordered.find(p=>p.id&&p.records.some(r=>clip(r.i,'video')))||ordered[0];
   let person=initial.id,filter=0,visible=[];
   const v=$('picture'),a=$('voice'),play=$('play'),seek=$('seek'),speed=$('speed');
   let current=null, request=0, raf, timer;
@@ -366,6 +472,416 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
   modeBar.innerHTML=filters.map(([t],i)=>'<button class="filter" data-mode="'+i+'">'+t+'</button>').join('');
   modeBar.addEventListener('click',e=>{let b=e.target.closest('[data-mode]');if(b){filter=Number(b.dataset.mode);if(filter===1||filter===2)person=-1;render()}});
   $('search').oninput=()=>{const query=normalize($('search').value);const match=ordered.find(p=>normalize(p.name)===query||p.id&&(pad(p.id)===query||String(p.id)===query));if(match)person=match.id;render()};
+  // 项目内用角色编号与评审项名称定位，筛选、排序都不会改变记录归属。
+  const phases = { todo:'待修改', doing:'修改中', verify:'待验收', done:'已完成', skip:'暂不改' };
+  const columns = Object.keys(phases);
+  const kinds = { note:'意见', ref:'参考' };
+  const projectTag = 'vfx-review-20261224-v1';
+  const keys = rows.map(r => r.id+'|'+r.part);
+  const positions = new Map(keys.map((k,i)=>[k,i]));
+  const dbEntries = new Map();
+  const records = rows.map(()=>({phase:'todo',entries:[],last:null}));
+  const uploadTypes = ['image/png','image/jpeg','image/webp','image/gif','video/mp4','video/webm'];
+  const maxSize = 20*1024*1024;
+  const form = $('editForm'), modal = $('editor'), board = $('progressBox');
+  let database = null, editing = null, attachment = null, toRemove = null;
+  let toastTimer, lastSync = 0, saving = false;
+  let channel = null;
+  const unique = ()=>crypto.randomUUID?.() || Date.now().toString(36)+Math.random().toString(36).slice(2);
+  const phaseOptions = value => columns.map(k=>'<option value="'+k+'"'+(value===k?' selected':'')+'>'+phases[k]+'</option>').join('');
+  const dateLabel = value => new Date(value).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+  const refsEnabled = e=>e.kind==='ref';
+  const address = raw=>{
+    if(!raw) return '';
+    try {
+      const u = new URL(raw);
+      if((u.protocol==='http:'||u.protocol==='https:')&&!u.username&&!u.password) return u.href;
+    }catch{}
+    return '';
+  };
+  function toast(msg,bad=false){
+    clearTimeout(toastTimer);
+    const t=$('liveSave');
+    t.classList.toggle('bad',bad); t.textContent=msg;t.hidden=false;
+    toastTimer=setTimeout(()=>{t.hidden=true},bad?6300:2500);
+  }
+  function rememberName(s){
+    try {localStorage.setItem(projectTag+'-name',s)}catch{}
+  }
+  function getName(){
+    try{return localStorage.getItem(projectTag+'-name')||''}catch{return ''}
+  }
+  function indexUpdates(){
+    records.forEach(s=>{s.phase='todo';s.entries=[];s.last=null});
+    for(const x of dbEntries.values()){
+      const i=positions.get(x.key);
+      if(i==null||x.deleted)continue;
+      const s=records[i];
+      if(x.kind==='state'){s.phase=x.phase;s.last=x}
+      else s.entries.push(x);
+    }
+    records.forEach((s,i)=>{
+      s.entries.sort((x,y)=>x.created-y.created||x.uuid.localeCompare(y.uuid));
+      s.text=normalize([phases[s.phase],s.last?.author,...s.entries.flatMap(x=>[x.author,x.text,x.url,x.filename])].join(' '));
+    });
+  }
+  function dbWork(readOnly,items=[]){
+    return new Promise((resolve,reject)=>{
+      const tx=database.transaction('updates',readOnly?'readonly':'readwrite');
+      const store=tx.objectStore('updates');
+      let req;
+      try{
+        if(readOnly) req=store.getAll();
+        else for(const item of items)store.put(item);
+      }catch(error){tx.abort();reject(error);return}
+      tx.oncomplete=()=>resolve(req?.result);
+      tx.onabort=()=>reject(tx.error||new Error('写入已中断'));
+    });
+  }
+  async function initStorage(){
+    try{
+      database=await new Promise((resolve,reject)=>{
+        const opener=indexedDB.open(projectTag,1);
+        opener.onupgradeneeded=()=>opener.result.createObjectStore('updates',{keyPath:'uuid'});
+        opener.onsuccess=()=>resolve(opener.result);
+        opener.onerror=()=>reject(opener.error);
+      });
+      await refreshStorage();
+      if(typeof BroadcastChannel==='function'){
+        channel=new BroadcastChannel(projectTag);
+        channel.onmessage=()=>refreshStorage().catch(()=>toast('读取其他标签页的跟进失败，请刷新页面。',true));
+      }
+      database.onversionchange=()=>{database.close();database=null;storeLabel()};
+    }catch{
+      database=null;
+      toast('当前浏览器禁止本地存储。关闭前请导出记录。',true);
+    }
+    storeLabel();
+  }
+  function storeLabel(){
+    const s=database?'已启用本地保存':'仅当前页面，关闭前请导出';
+    $('storeInfo').textContent=s;
+    $('savedWhere').textContent=database?'保存在此浏览器，可导出给同事':'关闭前请导出记录';
+    $('saveHint').textContent=database?'保存到此浏览器':'仅当前页面，记得导出';
+  }
+  async function refreshStorage(){
+    const pass=++lastSync;
+    const values=await dbWork(true);
+    if(pass!==lastSync)return;
+    dbEntries.clear();
+    for(const item of values)dbEntries.set(item.uuid,item);
+    indexUpdates();
+    if(values.length||pass>1)refreshCards();
+  }
+  async function persist(items){
+    if(!items.length)return;
+    if(database)await dbWork(false,items);
+    ++lastSync;
+    for(const item of items)dbEntries.set(item.uuid,item);
+    indexUpdates();refreshCards();
+    if(database)channel?.postMessage('saved');
+  }
+  function refreshCards(){
+    updateCounts();
+    if(board.open)displayTracker();
+    if($('progressFilter').value||$('search').value.trim()){
+      const prev=current?.i,scroll=$('center').scrollTop;
+      render();
+      if(prev!=null&&document.querySelector('.sheet[data-i="'+prev+'"]')){
+        choose(prev,clip(prev,'video')?'video':'audio');
+        $('center').scrollTop=scroll;
+      }
+      return;
+    }
+    for(const section of $('cards').querySelectorAll('.follow')){
+      const r=rows[Number(section.dataset.row)];
+      section.innerHTML=innerFollow(r);
+    }
+    flagRows();
+  }
+  function updateCounts(){
+    const counts=Object.fromEntries(columns.map(x=>[x,0]));
+    for(const s of records) counts[s.phase]++;
+    const done=counts.done;
+    $('countDone').textContent=done+'/'+(rows.length-counts.skip);
+    $('countDone').title='已完成 / 需跟进记录（暂不改除外）';
+    $('progressFilter').innerHTML='<option value="">全部进度</option>'+columns.map(k=>'<option value="'+k+'">'+phases[k]+' · '+counts[k]+'</option>').join('')+'<option value="changed">有跟进</option><option value="note">有新增意见</option><option value="ref">有参考</option>';
+    $('progressFilter').value=progressMode;
+  }
+  function flagRows(){
+    for(const b of $('roster').querySelectorAll('.person')){
+      const list=people.get(+b.dataset.id).records;
+      const done=list.filter(r=>records[r.i].phase==='done').length;
+      const active=list.filter(r=>records[r.i].phase!=='skip').length;
+      b.querySelector('.tick')?.remove();
+      if(active&&done===active)b.querySelector('.amt')?.insertAdjacentHTML('beforebegin','<span class="tick" title="全部已完成" aria-label="全部已完成">✓</span>');
+      else if(list.some(r=>records[r.i].entries.length||records[r.i].phase!=='todo'))b.querySelector('.amt')?.insertAdjacentHTML('beforebegin','<span class="tick" title="已有跟进" aria-label="已有跟进">·</span>');
+    }
+  }
+  function inScope(r,mode){
+    const s=records[r.i];
+    if(!mode)return true;
+    if(mode==='changed')return !!s.last||s.entries.length>0;
+    if(mode==='note'||mode==='ref')return s.entries.some(e=>e.kind===mode);
+    if(mode==='hot')return hot(r);
+    return s.phase===mode;
+  }
+  let progressMode='';
+  const newIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  const referenceIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.6"/><path d="m4 17 5-4 3 2 4-5 5 6"/></svg>';
+  function entryHtml(x){
+    const note=x.kind==='note';
+    const tool=(action,name)=>'<button type="button" class="rvMinor" data-act="'+action+'" data-key="'+esc(x.uuid)+'">'+name+'</button>';
+    let content=x.text?'<p>'+esc(x.text)+'</p>':'';
+    if(x.url)content+='<a class="rvLink" rel="noopener noreferrer nofollow" href="'+esc(x.url)+'" target="_blank">查看参考 · '+esc(new URL(x.url).host)+'</a>';
+    if(x.file){
+      content+=x.file.startsWith('data:image/')?'<button type="button" data-act="view" class="rvPic" data-key="'+esc(x.uuid)+'" aria-label="放大参考图"><img loading="lazy" alt="'+esc(x.filename||'参考图')+'" src="'+x.file+'"></button>':'<video controls muted playsinline preload="metadata" aria-label="参考视频" src="'+x.file+'"></video>';
+    }
+    return '<div class="rvEntry" data-kind="'+x.kind+'"><div class="rvItemHead"><b>'+(note?'补充意见':'参考')+'</b><span>'+esc(x.author||'匿名')+'</span><time>'+esc(dateLabel(x.updated))+'</time>'+tool('edit','编辑')+tool('remove','删除')+'</div>'+content+'</div>';
+  }
+  function innerFollow(r){
+    const s=records[r.i], last=s.last;
+    return '<div class="rvActions"><button class="rvButton" data-act="note">'+newIcon+'添加意见</button><button class="rvButton" data-act="ref">'+referenceIcon+'加参考</button>'+
+      '<select class="rvSelect" data-s="'+s.phase+'" aria-label="'+esc(r.name+' · '+r.part+' 修改进度')+'">'+phaseOptions(s.phase)+'</select></div>'+
+      (last?'<div class="rvMeta">进度更新　'+esc(last.author||'匿名')+' · '+esc(dateLabel(last.updated))+'</div>':'')+
+      (s.entries.length?'<div class="rvLog">'+s.entries.map(entryHtml).join('')+'</div>':'');
+  }
+  function follow(r){return '<section class="follow" data-row="'+r.i+'">'+innerFollow(r)+'</section>'}
+  function makePhase(i,phase,author){
+    const key=keys[i];
+    return {kind:'state',uuid:'phase:'+key,key,phase,author,updated:Date.now()};
+  }
+  function persistProblem(e){
+    return e?.name==='QuotaExceededError'?'浏览器空间不足，请先导出备份或缩小附件。':'未保存成功，请检查浏览器存储权限。';
+  }
+  async function changePhase(i,el){
+    if(el.value===records[i].phase)return;
+    el.disabled=true;
+    try{
+      await readyReview;
+      await persist([makePhase(i,el.value,getName())]);
+      toast(rows[i].name+' · '+rows[i].part+'　'+phases[records[i].phase]);
+    }catch(e){el.value=records[i].phase;toast(persistProblem(e),true)}
+    finally{el.disabled=false}
+  }
+  function clearAttachment(){
+    attachment=null;
+    $('sample').replaceChildren();$('attach').value='';
+  }
+  function showSample(){
+    const x=attachment;
+    $('sample').innerHTML=x?(x.file.startsWith('data:image/')?'<img alt="参考图预览" src="'+x.file+'">':'<video muted playsinline controls src="'+x.file+'"></video>')+'<small>'+esc(x.filename)+'</small><button class="rvMinor" type="button" id="undoFile">移除附件</button>':'';
+    if(x)$('undoFile').onclick=clearAttachment;
+  }
+  let fileTicket=0;
+  async function previewFile(file){
+    if(!file||editing?.kind!=='ref')return;
+    const serial=++fileTicket;
+    $('saveItem').disabled=false;
+    const err=$('editorErr');
+    err.textContent='';
+    $('saveItem').disabled=false;
+    if(!uploadTypes.includes(file.type)||!file.size||file.size>maxSize){err.textContent='请选择 20 MB 内的图片、GIF、MP4 或 WebM。';return}
+    $('saveItem').disabled=true;
+    try{
+      const uri=await new Promise((ok,fail)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=()=>fail(fr.error);fr.readAsDataURL(file)});
+      if(file.type.startsWith('image/')){const img=new Image();img.src=uri;await img.decode()}
+      if(serial!==fileTicket)return;
+      attachment={file:uri,filename:file.name||'参考截图'};
+      showSample();
+    }catch{if(serial===fileTicket)err.textContent='无法读取参考文件，请换一个文件试试。'}
+    finally{if(serial===fileTicket)$('saveItem').disabled=false}
+  }
+  function openForm(i,kind,existing){
+    stop();update();
+    const row=rows[i],isRef=kind==='ref';
+    form.reset();clearAttachment();++fileTicket;
+    editing={i,kind,existing,phase:records[i].phase};
+    $('editorTitle').textContent=(existing?'编辑':'添加')+kinds[kind];
+    $('locationHint').textContent=[row.name,row.part,row.video].filter(Boolean).join(' · ');
+    $('wordLabel').textContent=isRef?'参考说明':'修改意见';
+    $('words').placeholder=isRef?'想借鉴的是哪一处造型、节奏或配色？':'描述问题和希望改成的效果…';
+    $('words').rows=isRef?2:4;
+    $('words').value=existing?.text||'';
+    $('signature').value=existing?.author??getName();
+    $('webref').value=existing?.url||'';
+    $('setPhase').innerHTML=phaseOptions(records[i].phase);
+    $('setLabel').hidden=isRef;
+    $('refFields').hidden=!isRef;
+    if(existing?.file)attachment={file:existing.file,filename:existing.filename};
+    showSample();
+    $('saveItem').textContent=existing?'保存修改':isRef?'保存参考':'保存意见';
+    $('saveItem').disabled=false;
+    $('editorErr').textContent='';
+    modal.showModal();
+    $(isRef?'webref':'words').focus();
+  }
+  $('browseRef').onclick=()=>$('attach').click();
+  $('attach').onchange=e=>previewFile(e.target.files[0]);
+  modal.onpaste=e=>{
+    const file=Array.from(e.clipboardData?.files||[]).find(x=>x.type.startsWith('image/'));
+    if(file&&editing?.kind==='ref'){e.preventDefault();previewFile(file)}
+  };
+  $('dropRef').ondragover=e=>{e.preventDefault();$('dropRef').classList.add('overRef')};
+  $('dropRef').ondragleave=()=>$('dropRef').classList.remove('overRef');
+  $('dropRef').ondrop=e=>{e.preventDefault();$('dropRef').classList.remove('overRef');previewFile(e.dataTransfer.files[0])};
+  modal.onclose=()=>{if(!modal.open){++fileTicket;clearAttachment();editing=null}};
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    if(!editing||saving||$('saveItem').disabled)return;
+    const {i,kind,existing,phase}=editing;
+    const author=$('signature').value.trim(),text=$('words').value.trim(),raw=$('webref').value.trim();
+    const url=kind==='ref'?address(raw):'';
+    const warn=$('editorErr');warn.textContent='';
+    if(kind==='note'&&!text){warn.textContent='请写下修改意见。';$('words').focus();return}
+    if(kind==='ref'&&raw&&(!url||url.length>2048)){warn.textContent='请输入以 https:// 或 http:// 开头的有效链接。';return}
+    if(kind==='ref'&&!url&&!attachment&&!text){warn.textContent='请填写参考说明、链接或添加文件。';return}
+    saving=true;$('saveItem').disabled=true;
+    try{
+      await readyReview;
+      if(existing&&dbEntries.get(existing.uuid)?.updated!==existing.updated)throw new Error('这条记录已经更新，请关闭后重新编辑。');
+      const now=Math.max(Date.now(),(existing?.updated||0)+1);
+      const changes=[{uuid:existing?.uuid||'entry:'+unique(),key:keys[i],kind,author,text,url,created:existing?.created||now,updated:now,...(attachment||{})}];
+      if(kind==='note'&&$('setPhase').value!==phase)changes.push(makePhase(i,$('setPhase').value,author));
+      await persist(changes);rememberName(author);modal.close();
+      toast((kind==='ref'?'参考':'意见')+(existing?'已更新':'已添加')+(database?'':'，请在离开前导出'));
+    }catch(err){warn.textContent=err.message.startsWith('这条记录')?err.message:persistProblem(err)}
+    finally{saving=false;$('saveItem').disabled=false}
+  };
+  function manageEntry(e,scope){
+    const btn=e.target.closest('[data-act]');
+    if(!btn)return;
+    const i=+scope.dataset.row,mode=btn.dataset.act,item=dbEntries.get(btn.dataset.key);
+    if(mode==='note'||mode==='ref'){openForm(i,mode);return}
+    if(!item||item.deleted||item.key!==keys[i])return;
+    if(mode==='edit')openForm(i,item.kind,item);
+    if(mode==='remove'){
+      toRemove=item;
+      $('removePrompt').textContent='删除这条'+kinds[item.kind]+'？';
+      $('confirmRemove').showModal();
+    }
+    if(mode==='view'){
+      $('largeMedia').innerHTML='<img alt="参考图原图" src="'+item.file+'">';
+      $('viewer').showModal();
+    }
+  }
+  $('viewer').onclose=()=>{$('largeMedia').replaceChildren()};
+  $('removeEntry').onclick=async()=>{
+    if(!toRemove)return;
+    const {uuid,key,kind,updated}=toRemove;
+    if(dbEntries.get(uuid)?.updated!==updated){$('confirmRemove').close();toast('该项已更新，请先核对最新内容。',true);return}
+    try{await persist([{uuid,key,kind,updated:Math.max(Date.now(),updated+1),deleted:true}]);$('confirmRemove').close();toast('已删除'+kinds[kind])}
+    catch(e){$('removePrompt').textContent=persistProblem(e)}
+  };
+  $('cards').onchange=e=>{
+    if(e.target.matches('select.rvSelect'))changePhase(+e.target.closest('.follow').dataset.row,e.target);
+  };
+  $('cards').addEventListener('play',e=>{if(e.target.closest('.rvEntry'))stop()},true);
+  for(const d of document.querySelectorAll('.rvModal')){
+    d.querySelectorAll('[data-dismiss]').forEach(btn=>btn.onclick=()=>d.close());
+    d.oncancel=e=>{if(saving)e.preventDefault()};
+  }
+  function measure(){
+    const count=key=>records.filter(s=>s.phase===key).length;
+    const done=count('done'),total=records.length-count('skip');
+    return {done,total,percent:total?Math.round(100*done/total):0,count};
+  }
+  function displayTracker(){
+    const {done,total,percent,count}=measure();
+    $('overview').innerHTML='<div class="rvTotal"><b>'+percent+'%</b> 完成 '+done+' / '+total+' 项<span>'+columns.map(k=>phases[k]+' '+count(k)).join('　')+'</span></div><progress max="'+(total||1)+'" value="'+done+'" aria-label="整体修改完成率"></progress><small>按评审条目统计，暂不改的项目从总数中扣除。</small>';
+    const filtered=rows.filter(r=>inScope(r,$('trackerStatus').value)&&inScope(r,$('trackerType').value));
+    $('progressList').innerHTML=filtered.map(r=>{
+      const s=records[r.i],n=s.entries.filter(refsEnabled).length;
+      return '<button type="button" class="rvJump" data-jump="'+r.i+'"><b>'+esc(r.name)+'</b><span>'+esc(r.part)+'</span><small>意见 '+(s.entries.length-n)+'　参考 '+n+'</small><span class="rvPill" data-s="'+s.phase+'">'+phases[s.phase]+'</span></button>';
+    }).join('')||'<p class="empty">当前条件下没有记录</p>';
+  }
+  $('trackerStatus').innerHTML='<option value="">全部进度</option>'+phaseOptions('');
+  $('trackerStatus').onchange=$('trackerType').onchange=()=>{displayTracker();$('progressList').scrollTop=0};
+  $('showProgress').onclick=()=>{
+    stop();update();$('trackerStatus').value='';$('trackerType').value='';displayTracker();board.showModal();$('progressList').scrollTop=0;
+  };
+  $('progressList').onclick=e=>{
+    const jump=e.target.closest('[data-jump]');
+    if(!jump)return;
+    const r=rows[+jump.dataset.jump];
+    board.close();tab(false);reset(r.id);
+    if(clip(r.i,'video'))choose(r.i,'video');
+    const el=$('cards').querySelector('[data-i="'+r.i+'"]');
+    el?.scrollIntoView({block:'start',inline:'nearest'});
+    el?.querySelector('.rvSelect')?.focus({preventScroll:true});
+  };
+  $('progressFilter').onchange=e=>{progressMode=e.target.value;render()};
+
+  const backupTag='vfx-review-20261224';
+  const plainFields=['author','url','text','filename'];
+  function readUpdate(e){
+    if(!e||!positions.has(e.key)||!Number.isSafeInteger(e.updated)||e.updated<=0||e.updated>Date.now()+86400000)throw Error('找不到对应的评审项，或更新时间有误。');
+    const {uuid,key,kind,updated}=e;
+    if(kind==='state'&&uuid==='phase:'+key&&columns.includes(e.phase)&&typeof e.author==='string'&&e.author.length<=32)
+      return {kind,key,uuid,updated,author:e.author,phase:e.phase};
+    if(!['ref','note'].includes(kind)||!/^entry:[a-zA-Z0-9-]{6,65}$/.test(uuid))throw Error('文件内有无法识别的记录。');
+    if(e.deleted===true)return {uuid,key,kind,updated,deleted:true};
+    if(!Number.isSafeInteger(e.created)||e.created<=0||plainFields.some(k=>e[k]!==undefined&&typeof e[k]!=='string'))throw Error('记录字段有误，请重新导出。');
+    const {author='',text='',url='',filename=''}=e;
+    if(author.length>32||text.length>4000||url.length>2048||filename.length>256||(url&&!address(url)))throw Error('记录过长或参考网址无法使用。');
+    const result={uuid,key,kind,updated,created:e.created,author,text,url:address(url)};
+    if(e.file){
+      if(kind!=='ref'||typeof e.file!=='string'||e.file.length>4*Math.ceil(maxSize/3)+90)throw Error('参考附件类型或大小有误。');
+      const prefix=e.file.split(',',1)[0];
+      if(!uploadTypes.some(t=>prefix==='data:'+t+';base64')||!e.file.startsWith(prefix+',')||!/^[a-zA-Z0-9+/]+=*$/.test(e.file.slice(prefix.length+1)))throw Error('参考附件格式不正确。');
+      result.file=e.file;result.filename=filename;
+    }
+    if(kind==='note'&&!text.trim()||kind==='ref'&&!url&&!text.trim()&&!e.file)throw Error('记录内容为空。');
+    return result;
+  }
+  function newer(list){
+    const changes=new Map();
+    for(const x of list){
+      const old=changes.get(x.uuid)||dbEntries.get(x.uuid);
+      if(old&&(old.key!==x.key||old.kind!==x.kind))throw Error('条目编号冲突，合并已停止。');
+      if(!old||old.updated<x.updated)changes.set(x.uuid,x);
+    }
+    return Array.from(changes.values());
+  }
+  function reportBackup(message,problem=false){
+    $('backupStatus').classList.toggle('problem',problem);
+    $('backupStatus').textContent=message;
+  }
+  $('outgoing').onclick=async()=>{
+    try{
+      await readyReview;
+      const exported={project:backupTag,version:1,when:new Date().toISOString(),updates:Array.from(dbEntries.values())};
+      const blob=new Blob([JSON.stringify(exported)],{type:'application/json'});
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+      a.download='特效评审跟进-'+new Date().toISOString().replace(/[T:]/g,'-').slice(0,19)+'.json';
+      document.body.append(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+      reportBackup('已导出跟进记录和参考附件。另一台设备可用「导入合并」接收。');
+    }catch{reportBackup('导出失败，请检查附件大小和可用内存。',true)}
+  };
+  $('incoming').onclick=()=>$('backupFile').click();
+  $('backupFile').onchange=async e=>{
+    const file=e.target.files[0];e.target.value='';
+    if(!file)return;
+    try{
+      await readyReview;
+      if(file.size>256*1024*1024)throw Error('文件超过 256 MB，浏览器无法安全合并。');
+      let data;
+      try{data=JSON.parse(await file.text())}catch{throw Error('请选择从修改进度页导出的 JSON 文件。')}
+      if(!data||data.project!==backupTag||data.version!==1||!Array.isArray(data.updates))throw Error('请选择本项目的跟进记录文件。');
+      const changes=newer(data.updates.map(readUpdate));
+      if(!changes.length){reportBackup('本机已有最新记录。');return}
+      const n=changes.filter(x=>x.deleted).length;
+      if(!confirm('合并 '+changes.length+' 项更新？其中含 '+n+' 项删除。相同记录保留更新时间较晚的一版。'))return;
+      await persist(changes);
+      reportBackup('已合并 '+changes.length+' 项更新。');
+    }catch(e){reportBackup(e.name==='QuotaExceededError'?persistProblem(e):e.message,true)}
+  };
+  indexUpdates();
+  updateCounts();
+  const readyReview=initStorage();
+
+  $('showBackup').onclick=()=>{$('showProgress').click();$('outgoing').focus()};
   function plainScore(r){
     const s=txt(r.score).trim();
     return (/^[≥><约]?\d+(?:[–—~\-]\d+)?$/.test(s)?s+' 分':s||'未报分');
@@ -380,7 +896,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     (r.issue?'<p class="txt judge">'+esc(r.issue)+'</p>':'')+
     (r.idea?'<p class="txt idea"><b>'+(r.audioIndex<0?'对照说明':'讨论方向')+'</b>'+esc(r.idea)+'</p>':'')+
     (r.note?'<p class="note"><b>对照备注</b>'+esc(r.note)+'</p>':'')+
-    (parts.length?'<div class="links">'+parts.join('')+'</div>':'')+'</article>';
+    (parts.length?'<div class="links">'+parts.join('')+'</div>':'')+follow(r)+'</article>';
   }
   function select(id){
     person=id;const n=visible.findIndex(p=>p.id===id),p=visible[n];
@@ -397,9 +913,12 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     $('prev').disabled=n<=0;$('next').disabled=n>=visible.length-1;
     $('prev').onclick=()=>select(visible[n-1].id);$('next').onclick=()=>select(visible[n+1].id);
     cards.innerHTML=p.records.map(sheet).join('');
+    flagRows();
     const r=p.records[0];choose(r.i,clip(r.i,'video')?'video':'audio');
   }
   $('cards').onclick=e=>{
+    const box=e.target.closest('.follow');
+    if(box){manageEntry(e,box);return}
     const b=e.target.closest('button[data-clip]');
     if(b){choose(+b.dataset.i,b.dataset.clip,true);return}
     const card=e.target.closest('article');
@@ -408,8 +927,8 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
   };
   $('roster').onclick=e=>{const b=e.target.closest('button');if(b)select(+b.dataset.id)};
   function render(){
-    const terms=$('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean),real=filters[filter][1];
-    visible=ordered.map(p=>({...p,records:p.records.filter(r=>real(r)&&terms.every(t=>r._text.includes(t)||p.name.includes(t)))})).filter(p=>p.records.length);
+    const terms=$('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean).map(normalize),real=filters[filter][1];
+    visible=ordered.map(p=>({...p,records:p.records.filter(r=>real(r)&&inScope(r,progressMode)&&terms.every(t=>r._text.includes(t)||records[r.i].text.includes(t)||p.name.includes(t)))})).filter(p=>p.records.length);
     if(filter===2){const priority=p=>Number(p.records.some(hot));visible.sort((p,q)=>priority(q)-priority(p));for(const p of visible)p.records.sort((r,t)=>Number(hot(t))-Number(hot(r)))}
     $('listOrder').textContent=filter===2?'10 分优先':'按原片顺序';
     Array.from(modeBar.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===filter)));
@@ -417,7 +936,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     $('roster').innerHTML=visible.map(p=>'<button class="person" data-id="'+p.id+'"><span class="idx">'+(p.id?pad(p.id):'共')+'</span><b>'+esc(p.name)+'</b>'+(p.records.some(hot)?'<span class="hot" aria-label="含10分项" title="含 10 分项"></span>':'')+'<span class="amt">'+(p.records.every(r=>r.audioIndex<0)?'<small>未定位</small>':p.records.length)+'</span></button>').join('');
     select(visible.some(p=>p.id===person)?person:visible[0]?.id);
   }
-  function reset(id){filter=0;person=id;$('search').value='';render()}
+  function reset(id){progressMode='';$('progressFilter').value='';filter=0;person=id;$('search').value='';render()}
   function tab(theme){
     stop();update();
     $('review').hidden=$('bar').hidden=theme;$('themes').hidden=!theme;
