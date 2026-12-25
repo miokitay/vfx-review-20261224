@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://vfx-team-sync-7mc4kn.ribbedjay17.chatgpt.site; media-src 'self' data: https://vfx-team-sync-7mc4kn.ribbedjay17.chatgpt.site; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: https://vfx-team-sync-7mc4kn.ribbedjay17.chatgpt.site; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://medical-crawdad-d2f30cij9185bb8c-1578133656.ap-shanghai.app.tcloudbase.com; media-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>特效评审对照 · 普攻与大招</title>
 <style>
 :root{--ink:#152f38;--muted:#516c74;--soft:#6b8188;--paper:#fff;--sea:#006d64;--rose:#a43a27;--pale:#dff2eb;--edge:#dbe5e4;--bg:#eff4f3;--radius:14px;--num:'Segoe UI Variable','Segoe UI',Arial,sans-serif}
@@ -524,7 +524,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
       s.text=normalize([phases[s.phase],s.last?.author,...s.entries.flatMap(x=>[x.author,x.text,x.url,x.filename])].join(' '));
     });
   }
-  const service='https://vfx-team-sync-7mc4kn.ribbedjay17.chatgpt.site';
+  const service='https://medical-crawdad-d2f30cij9185bb8c-1578133656.ap-shanghai.app.tcloudbase.com/reviewboard';
   let clientId=unique(), cursor=0, flight, pollTimer, online=false;
   try{
     const key=projectTag+'-device';
@@ -539,40 +539,55 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     $('saveHint').textContent=ok?'保存后所有人可见':'连接中断，请稍后再保存';
   }
   async function teamRequest(path,body,type='application/json'){
-    const headers={'X-Review-Client':clientId};
-    if(body)headers['Content-Type']=type;
-    const res=await fetch(service+path,{headers,method:body?'POST':'GET',body,credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(type==='application/json'?12000:90000)});
+    const headers={'Content-Type':'application/json'};
+    const envelope=JSON.stringify({api:2,device:clientId,action:path,body});
+    const res=await fetch(service,{headers,method:'POST',body:envelope,credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(path==='/refs'?90000:15000)});
     if(!res.ok&&!(res.headers.get('Content-Type')||'').includes('application/json'))throw Error('服务连接失败');
     const data=await res.json();
     if(!res.ok)throw Object.assign(Error(data.error||'提交失败'),{status:res.status});
     return data;
   }
   async function prepareItem(item){
-    const {file,...data}=item;
+    const {file,picture,expires,...data}=item;
     if(file?.startsWith('data:')){
       const [prefix,b64]=file.split(',');
-      const type=prefix.slice(5,-7);
-      const raw=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
-      data.asset=(await teamRequest('/refs',raw,type)).id;
+      const fragmentLength=4*128*1024, session=unique();
+      const total=Math.ceil(b64.length/fragmentLength);
+      for(let number=0;number<total;number++){
+        const bytes=b64.slice(number*fragmentLength,(number+1)*fragmentLength);
+        const result=await teamRequest('/refs',JSON.stringify({number,total,bytes,session}));
+        if(number===total-1)data.asset=result.id;
+      }
+      if(!data.asset)throw Error('文件未确认上传，请稍后重试。');
     }
     return data;
   }
   async function hydrate(x){
     if(!x.asset)return x;
     if(!/^[0-9a-f]{64}$/.test(x.asset))throw Error('附件编号无效');
-    x.file=service+'/refs/'+x.asset;
     const old=snapshot.get(x.uuid);
-    if(old?.asset===x.asset)x.picture=old.picture;
-    else{
-      const info=await fetch(x.file,{method:'HEAD',credentials:'omit',signal:AbortSignal.timeout(8000)});
-      if(!info.ok)throw Error('附件读取失败');
-      x.picture=info.headers.get('content-type')?.startsWith('image/');
+    if(old?.asset===x.asset&&old.expires>Date.now()){
+      x.picture=old.picture;x.file=old.file;x.expires=old.expires;
+    }else{
+      const readPiece=n=>teamRequest('/refs/'+x.asset+'?n='+n);
+      const first=await readPiece(0);
+      if(!Number.isInteger(first.total)||first.total<1||first.total>54||!uploadTypes.includes(first.type))throw Error('附件无法读取');
+      const bytes=[first.bytes];
+      for(let n=1;n<first.total;n+=4){
+        const list=await Promise.all(Array.from({length:Math.min(4,first.total-n)},(_,i)=>readPiece(n+i)));
+        bytes.push(...list.map(part=>part.bytes));
+      }
+      const b64=bytes.join('');
+      if(!/^[A-Za-z0-9+/]+=*$/.test(b64))throw Error('附件内容异常');
+      x.file='data:'+first.type+';base64,'+b64;
+      x.picture=first.type.startsWith('image/');x.expires=Number.MAX_SAFE_INTEGER;
     }
     return x;
   }
   async function pull(){
     let more=true;
     const changed=new Set();
+
     let next=cursor;
     const pending=[];
     while(more){
