@@ -228,7 +228,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
 .rvModal [hidden]{display:none!important}.rvModal input,.rvModal select,.rvModal textarea{box-sizing:border-box}.rvEntry .rvItemHead span{max-width:50%;overflow-wrap:anywhere}.rvMinor,.rvButton{cursor:pointer}#cards .follow,.sheet[data-preview=true] .follow{cursor:default}.sheet[data-preview=true] .follow :where(button,select){cursor:pointer}.rvField span{overflow-wrap:anywhere}.rvField{min-width:0}.rvLine{display:flex;align-items:center}.rvLine select{min-height:40px}#showProgress:hover{background:#f5faf9}#cards .rvEntry,.rvLog{min-width:0;max-width:100%}.rvSelect{min-width:88px}#projectFilter .rvField{margin-block:8px}.rvField[hidden]{display:none!important}#review[hidden]{display:none!important}.frame header .tab{flex-shrink:0}.rvEntry .rvItemHead time{white-space:nowrap}
 @media(max-width:790px){.rvModal .rvFoot{gap:6px}.follow .rvActions .rvButton{flex-shrink:0}.rvActions .rvSelect{margin-left:auto}#bar .search{flex:1 1 155px}#bar>.search input{min-width:0}.rvModal .rvTotal span{font-size:12px}.rvToolbar{justify-content:flex-end}}
 
-</style>
+#guide #storeInfo{font-weight:600;background:transparent;padding:2px;border:0;cursor:pointer}#guide #storeInfo:hover{text-decoration:underline}#guide .rvToolbar{white-space:normal}</style>
 </head>
 <body>
 <div class="frame">
@@ -265,7 +265,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
 </main>
 <section id="themes" hidden><h2>共性意见</h2><p class="lead">按讨论中反复提到的问题归纳。带下划线的角色名可回到对应记录。</p><div id="themeList"></div></section>
 <footer id="guide"><span><b>10</b> 必改　6 及格，最好改　5 可改可不改<span class="long">　·　未报分的保留原意</span></span>
-<div class="rvToolbar"><small role="status" id="storeInfo">连接团队中…</small><button class="rvMinor" hidden type="button" id="shareOld"></button></div><details><summary>对照说明</summary><div class="info">
+<div class="rvToolbar"><button type="button" aria-live="polite" id="storeInfo" title="点击重新连接">连接团队中…</button><button class="rvMinor" hidden type="button" id="shareOld"></button></div><details><summary>对照说明</summary><div class="info">
 <p>意见按角色在原片里的出场顺序整理。分数指修改等级，分数越高越需要改。红点表示该角色有单项 10 分。明确要改包含 10 分和口头明确要改的记录。未报分的条目没有推算分数。未定位表示暂时无法将具体发言归到这位角色。</p>
 <p>在对应条目下补充意见、粘贴参考图或添加链接。修改进度里可以筛选并定位到具体问题。打开本链接的所有人都能查看意见、参考和进度。大家都能修改进度，只有提交意见或参考的浏览器能编辑、删除该条内容。</p>
 <p>选择角色或修改等级后，可回看原速视频。录音时间标记可供回查。</p></div></details>
@@ -542,6 +542,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     const headers={'X-Review-Client':clientId};
     if(body)headers['Content-Type']=type;
     const res=await fetch(service+path,{headers,method:body?'POST':'GET',body,credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(type==='application/json'?12000:90000)});
+    if(!res.ok&&!(res.headers.get('Content-Type')||'').includes('application/json'))throw Error('服务连接失败');
     const data=await res.json();
     if(!res.ok)throw Object.assign(Error(data.error||'提交失败'),{status:res.status});
     return data;
@@ -560,7 +561,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     if(!x.asset)return x;
     if(!/^[0-9a-f]{64}$/.test(x.asset))throw Error('附件编号无效');
     x.file=service+'/refs/'+x.asset;
-    const old=dbEntries.get(x.uuid);
+    const old=snapshot.get(x.uuid);
     if(old?.asset===x.asset)x.picture=old.picture;
     else{
       const info=await fetch(x.file,{method:'HEAD',credentials:'omit',signal:AbortSignal.timeout(8000)});
@@ -581,13 +582,13 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
       more=page.more;
     }
     for(const item of pending){
-      dbEntries.set(item.uuid,item);
+      snapshot.set(item.uuid,item);dbEntries.set(item.uuid,item);
       changed.add(positions.get(item.key));
     }
-    if(changed.size){indexUpdates();refreshCards(changed)}
+    displayLocal(changed);
     cursor=next;
-    if(!online)label('● 实时同步中',true);
     online=true;
+    networkLabel();
   }
   function schedule(){
     clearTimeout(pollTimer);
@@ -595,26 +596,129 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
   }
   function sync(){
     if(!flight){
-      flight=pull().catch(e=>{
+      flight=pull().then(replay).catch(e=>{
         online=false;
-        label('同步中断 · 重连中',false);
+        networkLabel();
         throw e;
       }).finally(()=>{flight=null;schedule()});
     }
     return flight;
   }
+  const localQueue=new Map();
+  const snapshot=new Map();
+  let localStore, draining=false;
+  function openLocal(){
+    return new Promise((resolve,reject)=>{
+      const r=indexedDB.open(projectTag+'-sync-queue',1);
+      r.onupgradeneeded=()=>r.result.createObjectStore('pending',{keyPath:'op'});
+      r.onsuccess=()=>resolve(r.result);
+      r.onerror=()=>reject(r.error);
+    });
+  }
+  function transaction(mode,work){
+    return new Promise((resolve,reject)=>{
+      const tx=localStore.transaction('pending',mode);
+      const request=work(tx.objectStore('pending'));
+      tx.oncomplete=()=>resolve(request.result);
+      tx.onabort=()=>reject(tx.error);
+    });
+  }
+  function displayLocal(changed){
+    for(const i of changed){
+      for(const id of ['phase:'+keys[i],...records[i].entries.map(e=>e.uuid)]){
+        if(snapshot.has(id))dbEntries.set(id,snapshot.get(id));
+        else dbEntries.delete(id);
+      }
+    }
+    for(const {items} of localQueue.values()){
+      for(const x of items){
+        const i=positions.get(x.key);
+        if(!changed.has(i)||snapshot.has(x.uuid)&&x.kind!=='state')continue;
+        if(x.kind==='state'&&(snapshot.get(x.uuid)?.revision||0)!==x.base)continue;
+        dbEntries.set(x.uuid,{...x,mine:false,pending:true,revision:x.base});
+      }
+    }
+    if(changed.size){indexUpdates();refreshCards(changed)}
+  }
+  function networkLabel(){
+    const n=localQueue.size;
+    const count=n?' · '+n+' 条待发':'';
+    const status=online?'● 实时同步中':navigator.onLine===false?'网络离线':'连不上团队';
+    label(status+count,online&&!n);
+    $('storeInfo').title=online?'点击检查同步':'当前网络无法连接评审服务，请切换网络后点击重试';
+    $('saveHint').textContent=online?'保存后所有人可见':localStore?'仅本机暂存，重连后自动发送':'尚未连接，保存前请重试';
+  }
+  async function enqueue(items,op){
+    if(!localStore)throw Error('本机存储不可用，请保留输入并重试。');
+    const job={op,items,stamp:Date.now()};
+    await transaction('readwrite',s=>s.put(job));
+    localQueue.set(op,job);
+    displayLocal(new Set(items.map(x=>positions.get(x.key))));
+    networkLabel();
+    return false;
+  }
+  async function sendBatch(items,migrate,op){
+    const body=JSON.stringify({op,items:await Promise.all(items.map(prepareItem)),migrate});
+    await teamRequest('/updates',body);
+  }
+  async function replay(){
+    if(draining||!localStore)return;
+    draining=true;
+    try{
+      const list=await transaction('readonly',s=>s.getAll());
+      const changed=new Set();
+      for(const {items} of localQueue.values())changed.add(positions.get(items[0].key));
+      localQueue.clear();
+      for(const job of list.sort((a,b)=>a.stamp-b.stamp)){
+        localQueue.set(job.op,job);
+        changed.add(positions.get(job.items[0].key));
+      }
+      if(list.length||changed.size)displayLocal(changed);
+      const acknowledged=new Map();
+      for(const {op,items} of list){
+        const state=items.find(x=>x.kind==='state');
+        const previous=state&&acknowledged.get(state.uuid);
+        const batch=previous&&previous.base===state.base
+          ?items.map(x=>x===state?{...x,base:previous.revision}:x):items;
+        let accepted=true;
+        try{await sendBatch(batch,false,op)}
+        catch(e){
+          if(e.status!==409)throw e;
+          accepted=false;
+          const rest=items.filter(x=>x.kind!=='state');
+          if(rest.length===items.length)throw e;
+          if(rest.length)await sendBatch(rest,false,op+'-note');
+          const i=positions.get(items[0].key);
+          toast(rows[i].name+' · '+rows[i].part+' 的进度已有更新，已保留团队进度，请重新核对。',true);
+        }
+        await transaction('readwrite',s=>s.delete(op));
+        localQueue.delete(op);
+        await pull();
+        if(state&&accepted){
+          const current=snapshot.get(state.uuid);
+          if(current?.mine&&current.phase===state.phase)acknowledged.set(state.uuid,{base:state.base,revision:current.revision});
+        }
+      }
+      networkLabel();
+    }finally{draining=false}
+  }
   async function persist(items,migrate=false){
     const op=unique();
+    const canQueue=!migrate&&items.every(x=>!x.deleted&&(x.kind==='state'||!x.base));
+    if(canQueue&&!online&&localStore)return enqueue(items,op);
     try{
-      const body=JSON.stringify({op,items:await Promise.all(items.map(prepareItem)),migrate});
-      try{await teamRequest('/updates',body)}
-      catch(e){if(e.status)throw e;await teamRequest('/updates',body)}
+      await sendBatch(items,migrate,op);
     }catch(e){
+      if(!e.status||e.status>=500||[408,429].includes(e.status)){
+        online=false;networkLabel();
+        if(canQueue&&localStore)return enqueue(items,op);
+      }
       sync().catch(()=>{});
       throw e;
     }
     if(flight)await flight.catch(()=>{});
     await sync().catch(()=>toast('已提交，等待重新连接。',true));
+    return true;
   }
   async function previousRecords(){
     const db=await new Promise((ok,fail)=>{
@@ -655,6 +759,16 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
   async function initStorage(){
     for(const evt of ['online','focus','pageshow'])window.addEventListener(evt,()=>sync().catch(()=>{}));
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync().catch(()=>{})});
+    $('storeInfo').onclick=async()=>{
+      try{await sync();toast('已连接评审后台')}
+      catch{toast('当前网络连不上共享服务。请切换网络后重试；待发内容只保存在本机。',true)}
+    };
+    try{
+      localStore=await openLocal();
+      const items=await transaction('readonly',s=>s.getAll());
+      for(const job of items.sort((a,b)=>a.stamp-b.stamp))localQueue.set(job.op,job);
+      displayLocal(new Set(items.map(j=>positions.get(j.items[0].key))));
+    }catch{localStore=null}
     checkLegacy();
     await sync().catch(()=>{});
   }
@@ -714,13 +828,13 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     if(x.file){
       content+=(x.picture||x.file.startsWith('data:image/'))?'<button type="button" data-act="view" class="rvPic" data-key="'+esc(x.uuid)+'" aria-label="放大参考图"><img loading="lazy" alt="'+esc(x.filename||'参考图')+'" src="'+x.file+'"></button>':'<video controls muted playsinline preload="metadata" aria-label="参考视频" src="'+x.file+'"></video>';
     }
-    return '<div class="rvEntry" data-kind="'+x.kind+'"><div class="rvItemHead"><b>'+(note?'补充意见':'参考')+'</b><span>'+esc(x.author||'匿名')+'</span><time>'+esc(dateLabel(x.updated))+'</time>'+tool('edit','编辑')+tool('remove','删除')+'</div>'+content+'</div>';
+    return '<div class="rvEntry" data-kind="'+x.kind+'"><div class="rvItemHead"><b>'+(x.pending?'待发送 · ':'')+(note?'补充意见':'参考')+'</b><span>'+esc(x.author||'匿名')+'</span><time>'+esc(dateLabel(x.updated))+'</time>'+tool('edit','编辑')+tool('remove','删除')+'</div>'+content+'</div>';
   }
   function innerFollow(r){
     const s=records[r.i], last=s.last;
     return '<div class="rvActions"><button class="rvButton" data-act="note">'+newIcon+'添加意见</button><button class="rvButton" data-act="ref">'+referenceIcon+'加参考</button>'+
       '<select class="rvSelect" data-s="'+s.phase+'" aria-label="'+esc(r.name+' · '+r.part+' 修改进度')+'">'+phaseOptions(s.phase)+'</select></div>'+
-      (last?'<div class="rvMeta">进度更新　'+esc(last.author||'匿名')+' · '+esc(dateLabel(last.updated))+'</div>':'')+
+      (last?'<div class="rvMeta">'+(last.pending?'本机待发送':'进度更新')+'　'+esc(last.author||'匿名')+' · '+esc(dateLabel(last.updated))+'</div>':'')+
       (s.entries.length?'<div class="rvLog">'+s.entries.map(entryHtml).join('')+'</div>':'');
   }
   function follow(r){return '<section class="follow" data-row="'+r.i+'">'+innerFollow(r)+'</section>'}
@@ -736,8 +850,8 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     const phaseUpdate=makePhase(i,el.value,getName());el.disabled=true;
     try{
       await readyReview;
-      await persist([phaseUpdate]);
-      toast(rows[i].name+' · '+rows[i].part+'　'+phases[records[i].phase]);
+      const sent=await persist([phaseUpdate]);
+      toast(sent===false?'进度暂存本机，重连后核对同步':rows[i].name+' · '+rows[i].part+'　'+phases[records[i].phase]);
     }catch(e){el.value=records[i].phase;toast(persistProblem(e),true)}
     finally{el.disabled=false}
   }
@@ -820,8 +934,8 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
       const now=Math.max(Date.now(),(existing?.updated||0)+1);
       const changes=[{base:existing?.revision||0,uuid:existing?.uuid||'entry:'+unique(),key:keys[i],kind,author,text,url,created:existing?.created||now,updated:now,...(attachment||{})}];
       if(kind==='note'&&$('setPhase').value!==phase)changes.push({...makePhase(i,$('setPhase').value,author),base:editing.base});
-      await persist(changes);rememberName(author);modal.close();
-      toast((kind==='ref'?'参考':'意见')+(existing?'已更新':'已添加'));
+      const sent=await persist(changes);rememberName(author);modal.close();
+      toast(sent===false?'已暂存在本机，联网后自动发送':(kind==='ref'?'参考':'意见')+(existing?'已更新':'已添加'));
     }catch(err){warn.textContent=err.message.startsWith('这条记录')?err.message:persistProblem(err)}
     finally{saving=false;$('saveItem').disabled=false}
   };
