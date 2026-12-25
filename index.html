@@ -250,6 +250,34 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
 #gradeBox .rvField{margin:15px 0}
 #gradeLocation{overflow-wrap:anywhere}
 @media(max-width:540px){#gradeBox{padding:18px 15px}.gradeGrid{gap:6px}#gradeHint{flex-basis:100%}.gradeSlot{gap:4px}.gradeSlot small{flex-basis:100%;text-align:right}}
+
+#moveDock{display:grid;gap:7px;min-width:0}
+.moveHeading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);line-height:1.25}
+.moveHeading label{color:var(--sea);font-size:13px;font-weight:650;white-space:nowrap}
+#movePerson{font:500 13px/1.5 inherit;font-family:inherit;color:var(--ink);background:#fff;border-radius:7px;padding:4px 8px;border:1px solid #d4e2df;min-width:0;max-width:70%;cursor:pointer}
+#moveChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#moveChoices button{border-radius:9px;background:#f2f7f6;color:#185950;font:inherit;font-size:13px;font-weight:650;line-height:1.25;display:flex;gap:4px;align-items:center;justify-content:center;padding:8px 4px;border:1px solid #d7e6e3;min-height:38px;white-space:nowrap;flex-wrap:wrap;cursor:pointer;transition:background .12s}
+#moveChoices button small{font:500 11px var(--num);font-variant-numeric:tabular-nums;opacity:.85}
+#moveChoices button:hover{background:#dff3ee;border-color:#99cbc2}
+#moveChoices button[aria-pressed="true"]{background:var(--sea);color:white;border-color:var(--sea)}
+#moveChoices button[aria-pressed="true"] small{opacity:1;color:#d2f5ee}
+#moveChoices button:focus-visible,#movePerson:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+@media(min-width:791px) and (max-width:1010px){
+ #moveChoices button{flex-direction:column;padding:5px 3px;gap:2px}
+}
+@media(max-width:790px){
+ #monitor{grid-template-rows:auto auto auto;gap:5px 10px}
+ #screen{grid-area:1/1/4/2}
+ #moveDock{grid-area:2/2/3/3;gap:4px}
+ #track{grid-area:3/2/4/3}
+ #movePerson{border:0;background:#f0f6f5;padding:3px 6px;font-size:12px}
+ #moveChoices{gap:4px}
+ #moveChoices button{padding:5px 3px;min-height:32px;font-size:12px}
+ #moveChoices button small{font-size:10px}
+ .moveHeading label{font-size:12px}
+}
+@media(max-width:380px){#moveChoices button small{display:none}}
+
 </style>
 </head>
 <body>
@@ -273,6 +301,10 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
 <section id="center" tabindex="-1" aria-label="讨论详情"><div id="intro" class="titleRow"></div><div id="cards"></div></section>
 <aside id="monitor" aria-label="片段回放">
 <div class="mediaHead"><span id="selected"></span><a target="_blank" rel="noopener" id="open" title="在新窗口打开对应媒体">打开媒体<svg viewBox="0 0 24 24"><path d="M10 6H4v14h14v-6M14 4h6v6M11 13l9-9"/></svg></a></div>
+<section id="moveDock" aria-label="角色技能原片定位">
+<div class="moveHeading"><label for="movePerson">原片定位</label><select id="movePerson" title="全部 40 位角色 · 按原片顺序" aria-label="从全部 40 位角色中选择"></select></div>
+<div id="moveChoices" role="group" aria-label="分段回看普攻和大招"></div>
+</section>
 <div id="screen"><video id="picture" muted playsinline preload="metadata" aria-label="原片画面"></video><div id="cover" hidden></div><button class="tool" id="zoom" aria-label="全屏看原片" title="全屏看原片"></button><span class="over" id="onair">原片 · 静音</span></div>
 <div id="track">
 <div class="controls">
@@ -288,7 +320,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
 <section id="themes" hidden><h2>共性意见</h2><p class="lead">按讨论中反复提到的问题归纳。带下划线的角色名可回到对应记录。</p><div id="themeList"></div></section>
 <footer id="guide"><span><b>10</b> 必改　6 及格，最好改　5 可改可不改<span class="long">　·　未报分的保留原意</span></span>
 <div class="rvToolbar"><button type="button" aria-live="polite" id="storeInfo" title="点击重新连接">连接团队中…</button><button class="rvMinor" hidden type="button" id="shareOld"></button></div><details><summary>对照说明</summary><div class="info">
-<p>意见按角色在原片里的出场顺序整理。在每条评审右上角点「修改评分」即可改分，也可恢复原评。分数指修改等级，分数越高越需要改。红点表示该角色有单项 10 分。明确要改包含 10 分和口头明确要改的记录。未报分的条目没有推算分数。未定位表示暂时无法将具体发言归到这位角色。</p>
+<p>意见按角色在原片里的出场顺序整理。在每条评审右上角点「修改评分」即可改分，也可恢复原评。分数指修改等级，分数越高越需要改。红点表示该角色有单项 10 分。明确要改包含 10 分和口头明确要改的记录。未报分的条目没有推算分数。「讨论未定位」仅指发言归属未确认。用「原片定位」可直接回看全部 40 位角色的普攻和大招，哪吒的攻击与回血可分别播放。</p>
 <p>在对应条目下补充意见、粘贴参考图或添加链接。修改进度里可以筛选并定位到具体问题。打开本链接的所有人都能查看意见、参考和进度。大家都能修改评分和进度，只有提交意见或参考的浏览器能编辑、删除该条内容。</p>
 <p>选择角色或修改等级后，可回看原速视频。录音时间标记可供回查。</p></div></details>
 </footer>
@@ -369,6 +401,9 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
       if (!Number.isInteger(source) || source < 0 || source > 3 || !files[source]) return null;
       return { i, type, source, start, end, offset: 0 };
     }
+    return videoClip(i,type,start,end);
+  }
+  function videoClip(i,type,start,end){
     const part = videoParts.find(part => start >= part.start && start < part.end && end <= part.end+0.0001);
     if (!part || !files[part.source]) return null;
     return {
@@ -383,7 +418,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
   const hot=r=>/^10(?:$|\s|分|[（(、，,·])/.test(txt(r.score).trim())&&!/[–—~/]/.test(r.score);
   const must=r=>hot(r)||/明确要改|必改|必须改|一定要改|一定要换|必须换/.test(r.score);
   const debate=r=>r.audioIndex>=0&&r.part!=='修改等级口径'&&/分歧|未定(?!位)|待定|未统一|待议|另议|再议|未拍板|各执|不同意见|另一方|一方.{0,31}(?:一方|另一|有人)|有人.{0,70}(?:也有人|另有人|另一个人|有人|另一方|另一人)|未达成|未敲定|暂缓|各有|争议|未决定|待确认|两种意见|意见不一|没定|未确认|两人分别|先搁置|暂时搁置|没拍板|未明确要求|待讨论|还没想好|没想定|未确定效果|要么.{1,40}要么|也有人觉得.{0,40}问题|有人怀疑|后续要和开发确认|尚未统一|未明确选定|留待讨论|待验证|待商量/.test([r.score,r.issue,r.idea,r.note].join(' '));
-  const filters=[['全部',()=>true],['10 分',hot],['9 分及以上',r=>hot(r)||/^≥?9(?:$|\s|分)/.test(r.score)],['明确要改',must],['分歧 / 待定',debate],['未报分',r=>/未报分|未评分|未给分|未打分/.test(r.score)],['未定位',r=>r.audioIndex<0]];
+  const filters=[['全部',()=>true],['10 分',hot],['9 分及以上',r=>hot(r)||/^≥?9(?:$|\s|分)/.test(r.score)],['明确要改',must],['分歧 / 待定',debate],['未报分',r=>/未报分|未评分|未给分|未打分/.test(r.score)],['讨论未定位',r=>r.audioIndex<0]];
   const people=new Map();
   const normalize=s=>txt(s).toLowerCase().replace(/\s+/g,'');
   rows.forEach((r,i)=>{
@@ -399,6 +434,66 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
   let person=initial.id,filter=0,visible=[];
   const v=$('picture'),a=$('voice'),play=$('play'),seek=$('seek'),speed=$('speed');
   let current=null, request=0, raf, timer;
+  const moveFrames=[[0,120,312],[312,432,624],[624,744,936],[936,1056,1248],[1248,1368,1560],[1560,1680,1872],[1872,1992,2184],[2184,2304,2496],[2496,2616,2808],[2808,2928,3120],[3120,3240,3432],[3432,3552,3744],[3744,3864,4056],[4056,4176,4368],[4368,4488,4680],[4680,4800,4992],[4992,5112,5304],[5304,5424,5616],[5616,5736,5928],[5928,6048,6240],[6240,6360,6552],[6552,6672,6864],[6864,6984,7176],[7176,7296,7488],[7488,7608,7800],[7800,7920,8112],[8112,8232,8424],[8424,8544,8736],[8736,8856,9048],[9048,9168,9360],[9360,9480,9672],[9672,9792,9912,10104,10296],[10296,10416,10608],[10608,10728,10920],[10920,11040,11232],[11232,11352,11544],[11544,11664,11856],[11856,11976,12168],[12168,12288,12480],[12480,12600,12792]];
+  // Frame-accurate title changes measured across the three consecutive 60 fps sources.
+  const moveCuts=new Map();
+  const movePerson=$('movePerson'),moveChoices=$('moveChoices');
+  function initMoves(){
+    const roster=ordered.filter(p=>p.id>0);
+    for(const p of roster){
+      const cuts=moveFrames[p.id-1];
+      const moves=[];
+      for(let j=0;j<cuts.length-1;j++){
+        const label=p.id===32?['普攻·攻击','普攻·回血','大招·攻击','大招·回血'][j]:j===0?'普攻':p.id===17?'大招·治疗':'大招';
+        const start=cuts[j]/60,end=cuts[j+1]/60;
+        const duration=videoClip(p.records[0].i,'video',start,end);
+        if(!duration)throw Error('缺少原片 '+p.name+' · '+label);
+        const name=label.startsWith('大招')?label+' · '+p.skill:label;
+        moves.push({...duration,hero:p.id,move:j,name,label});
+      }
+      moveCuts.set(p.id,moves);
+    }
+    movePerson.innerHTML='<option disabled value="">选择角色</option>'+roster.map(p=>'<option value="'+p.id+'">'+pad(p.id)+'　'+esc(p.name)+'</option>').join('');
+  }
+  function markMoves(id){
+    const list=moveCuts.get(id)||[];
+    movePerson.value=list.length?String(id):'';
+    if(moveChoices.dataset.hero!==String(id)){
+      moveChoices.dataset.hero=String(id);
+      moveChoices.innerHTML=list.map(t=>{
+        const at=stamp(t.start+t.offset,true),to=stamp(t.end+t.offset,true);
+        const title=people.get(t.hero).name+' · '+t.name+'　'+at+' – '+to;
+        return '<button type="button" data-move="'+t.move+'" title="'+esc(title)+'" aria-label="播放 '+esc(title)+'" aria-pressed="false">'+esc(t.label)+'<small>'+at+'</small></button>';
+      }).join('');
+    }
+    moveChoices.hidden=!list.length;
+    for(const el of moveChoices.children){
+      const item=list[+el.dataset.move];
+      const match=current?.type==='video'&&current.source===item.source&&Math.abs(current.start-item.start)<.0001&&Math.abs(current.end-item.end)<.0001;
+      el.setAttribute('aria-pressed',String(match));
+    }
+  }
+  function playMove(index){
+    const item=moveCuts.get(person)?.[index];
+    if(!item)return;
+    const p=visible.find(p=>p.id===person);
+    const match=p.records.find(r=>{
+      const c=clip(r.i,'video');
+      return c&&c.source===item.source&&c.start<=item.start+.001&&c.end>=item.end-.001;
+    });
+    choose((match||p.records[0]).i,'video',true,{...item,linked:!!match});
+  }
+  moveChoices.onclick=e=>{
+    const button=e.target.closest('[data-move]');
+    if(button)playMove(+button.dataset.move);
+  };
+  movePerson.onchange=()=>{
+    const id=Number(movePerson.value);
+    if(!moveCuts.has(id))return;
+    if(visible.some(p=>p.id===id))select(id);else reset(id);
+    playMove(0);
+  };
+  initMoves();
   const media=()=>current?.type==='audio'?a:v;
   v.muted=true;
   function stop(){
@@ -410,7 +505,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
       play.dataset.state=type;play.innerHTML=icon(type);
       const label=paused?'播放当前片段':'暂停';play.title=label;play.setAttribute('aria-label',label);
     }
-    let now=current?Math.min(current.end,Math.max(current.start,media().currentTime)):0;
+    let now=current?.finished?current.end:current?Math.min(current.end,Math.max(current.start,media().currentTime)):0;
     seek.value=current?now-current.start:0;
     $('at').textContent=current?stamp(now+current.offset,current.type==='video'):'—';
     $('to').textContent=current?stamp(current.end+current.offset,current.type==='video'):'—';
@@ -420,9 +515,10 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     const el=$('status');
     el.textContent=message||(!current?'此条没有可回放的时间段。':current.type==='video'?'原片　'+stamp(current.start+current.offset,true)+' – '+stamp(current.end+current.offset,true):'录音　'+rows[current.i].rec);
   }
+  const lastFrame=c=>Math.max(c.start,c.end-1/60+.001);
   function finish(){
     const m=media(),end=current.end;
-    stop();m.currentTime=end;update();
+    stop();current.finished=true;m.currentTime=current.hero?lastFrame(current):end;update();
   }
   function tick(){
     if(!current||media().paused)return;
@@ -445,7 +541,8 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     if(!current)return;
     const m=media();const key=++request;
     (m===v?a:v).pause();
-    if(m.currentTime>=current.end-.015||m.currentTime<current.start-.005)m.currentTime=current.start;
+    if(current.finished||m.currentTime>=current.end-.015||m.currentTime<current.start-.005)m.currentTime=current.start;
+    current.finished=false;
     m.playbackRate=Number(speed.value);
     m.play().then(()=>{
       if(request!==key)return;
@@ -456,18 +553,19 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     if(!current)return;
     if(media().paused)start();else{stop();update()}
   }
-  function choose(i,type,go=false){
+  function choose(i,type,go=false,cut=null){
     stop();
-    current=clip(i,type);
-    const r=rows[i], visual=clip(i,'video');
+    current=cut?{...cut,i}:clip(i,type);
+    const r=rows[i], visual=cut||clip(i,'video');
+    markMoves(r?.id);
     play.disabled=seek.disabled=speed.disabled=!current;
     $('monitor').hidden=!r;
-    document.querySelectorAll('.sheet').forEach(el=>el.dataset.active=String(Number(el.dataset.i)===i));
-    document.querySelectorAll('[data-clip]').forEach(el=>el.classList.toggle('active',Number(el.dataset.i)===i&&el.dataset.clip===type));
-    $('selected').textContent=r?(r.id?r.name:'通用')+' · '+r.part:'';
+    document.querySelectorAll('.sheet').forEach(el=>el.dataset.active=String((!cut||cut.linked)&&Number(el.dataset.i)===i));
+    document.querySelectorAll('[data-clip]').forEach(el=>el.classList.toggle('active',!cut&&Number(el.dataset.i)===i&&el.dataset.clip===type));
+    $('selected').textContent=cut?r.name+' · '+cut.name:r?(r.id?r.name:'通用')+' · '+r.part:'';
     $('selected').title=$('selected').textContent;
     $('open').hidden=!current;
-    if(current)$('open').href=files[current.source]+'#t='+current.start+','+current.end;
+    if(current)$('open').href=files[current.source]+'#t='+(+current.start.toFixed(4))+','+(+current.end.toFixed(4));
     $('zoom').hidden=$('onair').hidden=v.hidden=!visual;
     $('cover').hidden=!!visual;
     $('cover').innerHTML=icon('audio')+(r?.id?'此条未定位到原片画面':'跨角色讨论');
@@ -481,7 +579,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
   v.addEventListener('click',switchVideo);
   play.onclick=toggle;
   $('open').onclick=()=>{stop();update()};
-  seek.oninput=()=>{if(current){media().currentTime=current.start+Number(seek.value);deadline();update()}};
+  seek.oninput=()=>{if(current){current.finished=false;const time=current.start+Number(seek.value);if(current.hero&&time>=current.end-.001){finish();return}media().currentTime=time;deadline();update()}};
   speed.onchange=()=>{if(current){media().playbackRate=Number(speed.value);deadline()}};
   for(const m of [a,v]){
     m.addEventListener('pause',()=>{if(m===media())update()});
@@ -902,6 +1000,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
       return;
     }
     if($('progressFilter').value||$('search').value.trim()){
+      if(current?.hero){const top=$('center').scrollTop;render(true);$('center').scrollTop=top;return}
       const prev=current?.i,scroll=$('center').scrollTop;
       render();
       if(prev!=null&&document.querySelector('.sheet[data-i="'+prev+'"]')){
@@ -1187,6 +1286,11 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     $('prev').onclick=()=>select(visible[n-1].id);$('next').onclick=()=>select(visible[n+1].id);
     cards.innerHTML=p.records.map(sheet).join('');
     flagRows();
+    if(live&&current?.hero===id&&p){
+      for(const el of cards.querySelectorAll('.sheet'))el.dataset.active=String(current.linked&&+el.dataset.i===current.i);
+      markMoves(id);
+      return;
+    }
     if(live&&current&&p.records.some(r=>r.i===current.i)){
       for(const el of cards.querySelectorAll('.sheet'))el.dataset.active=String(+el.dataset.i===current.i);
       for(const el of cards.querySelectorAll('[data-clip]'))el.classList.toggle('active',+el.dataset.i===current.i&&el.dataset.clip===current.type);
@@ -1213,7 +1317,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     $('listOrder').textContent=filter===2?'10 分优先':'按原片顺序';
     Array.from(modeBar.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===filter)));
     $('found').textContent=visible.reduce((n,p)=>n+p.records.length,0)+' 条记录';
-    $('roster').innerHTML=visible.map(p=>'<button class="person" data-id="'+p.id+'"><span class="idx">'+(p.id?pad(p.id):'共')+'</span><b>'+esc(p.name)+'</b>'+(p.records.some(hot)?'<span class="hot" aria-label="含10分项" title="含 10 分项"></span>':'')+'<span class="amt">'+(p.records.every(r=>r.audioIndex<0)?'<small>未定位</small>':p.records.length)+'</span></button>').join('');
+    $('roster').innerHTML=visible.map(p=>'<button class="person" data-id="'+p.id+'"><span class="idx">'+(p.id?pad(p.id):'共')+'</span><b>'+esc(p.name)+'</b>'+(p.records.some(hot)?'<span class="hot" aria-label="含10分项" title="含 10 分项"></span>':'')+'<span class="amt">'+(p.records.length)+'</span></button>').join('');
     select(visible.some(p=>p.id===person)?person:visible[0]?.id,live);
   }
   function reset(id){progressMode='';$('progressFilter').value='';filter=0;person=id;$('search').value='';render()}
