@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://vfx-team-sync-7mc4kn.ribbedjay17.chatgpt.site; media-src 'self' data: https://vfx-team-sync-7mc4kn.ribbedjay17.chatgpt.site; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: https://vfx-team-sync-7mc4kn.ribbedjay17.chatgpt.site; base-uri 'none'; form-action 'none'">
 <title>特效评审对照 · 普攻与大招</title>
 <style>
 :root{--ink:#152f38;--muted:#516c74;--soft:#6b8188;--paper:#fff;--sea:#006d64;--rose:#a43a27;--pale:#dff2eb;--edge:#dbe5e4;--bg:#eff4f3;--radius:14px;--num:'Segoe UI Variable','Segoe UI',Arial,sans-serif}
@@ -221,7 +221,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
 #liveSave.bad{background:#962f24}
 @media(max-width:1290px){#bar{gap:7px}#modes{gap:6px}#found{display:none}.filter{padding:6px 10px}}
 @media(max-width:1000px){#modes{order:5;width:100%;flex-wrap:nowrap;overflow:auto;scrollbar-width:none}#bar{flex-wrap:wrap}#bar>.search{max-width:none}#progressFilter{margin-left:auto}}
-@media(max-width:790px){.filters .search{flex:1 1 120px;min-width:90px}#progressFilter{font-size:12px;max-width:38%;padding:5px}#modes{margin:0}#guide .rvToolbar{gap:4px}#guide #storeInfo{display:none}.tab button{min-width:0;padding:7px;font-size:12px}.rvActions .rvSelect{min-height:34px;font-size:13px}.rvActions .rvButton{padding:7px 9px}.rvModal{padding:18px 15px}.rvField :is(textarea,input,select){font-size:16px}#progressList .rvJump{grid-template-columns:1fr 1.3fr auto;gap:5px}.rvJump small{grid-column:1/3;grid-row:2}.rvJump .rvPill{grid-row:1/3;grid-column:3}#progressBox .rvFoot small{width:100%}#guide .long{display:none}#guide{gap:5px}#guide>span{font-size:10px}#guide .rvMinor{font-size:11px}}
+@media(max-width:790px){.filters .search{flex:1 1 120px;min-width:90px}#progressFilter{font-size:12px;max-width:38%;padding:5px}#modes{margin:0}#guide .rvToolbar{gap:4px}#guide #storeInfo{display:inline;font-size:11px}.tab button{min-width:0;padding:7px;font-size:12px}.rvActions .rvSelect{min-height:34px;font-size:13px}.rvActions .rvButton{padding:7px 9px}.rvModal{padding:18px 15px}.rvField :is(textarea,input,select){font-size:16px}#progressList .rvJump{grid-template-columns:1fr 1.3fr auto;gap:5px}.rvJump small{grid-column:1/3;grid-row:2}.rvJump .rvPill{grid-row:1/3;grid-column:3}#progressBox .rvFoot small{width:100%}#guide .long{display:none}#guide{gap:5px}#guide>span{font-size:10px}#guide .rvMinor{font-size:11px}}
 @media(max-width:560px){header .subtitle,.brand .logo,#showProgress .pillCount{display:none}.tab button{min-width:0;padding:7px 6px}.tab{gap:1px}header.row{min-height:53px;gap:4px}h1{font-size:16px;letter-spacing:0}#guide>span{max-width:calc(100% - 129px)}.rvFoot small{font-size:11px}.rvField{margin:9px 0}.rvLine{gap:9px}.rvHead{margin-bottom:10px}.rvActions{gap:5px}.rvActions .rvButton{font-size:12px;padding:6px 8px}.rvActions .rvSelect{padding:5px}.rvActions svg{width:14px;height:14px}}
 @media(max-width:370px){#guide>span{font-size:0}#guide>span b{font-size:11px}#guide>span:after{content:'必改'}#guide{justify-content:flex-end}#guide>span{display:none}.tab button{font-size:12px;padding:7px 5px}.rvActions .rvSelect{margin-left:0}h1{font-size:15px}}
 
@@ -265,9 +265,9 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
 </main>
 <section id="themes" hidden><h2>共性意见</h2><p class="lead">按讨论中反复提到的问题归纳。带下划线的角色名可回到对应记录。</p><div id="themeList"></div></section>
 <footer id="guide"><span><b>10</b> 必改　6 及格，最好改　5 可改可不改<span class="long">　·　未报分的保留原意</span></span>
-<div class="rvToolbar"><small id="storeInfo">保存在本机</small><button type="button" class="rvMinor" id="showBackup">导入 / 导出</button></div><details><summary>对照说明</summary><div class="info">
+<div class="rvToolbar"><small role="status" id="storeInfo">连接团队中…</small><button class="rvMinor" hidden type="button" id="shareOld"></button></div><details><summary>对照说明</summary><div class="info">
 <p>意见按角色在原片里的出场顺序整理。分数指修改等级，分数越高越需要改。红点表示该角色有单项 10 分。明确要改包含 10 分和口头明确要改的记录。未报分的条目没有推算分数。未定位表示暂时无法将具体发言归到这位角色。</p>
-<p>在对应条目下补充意见、粘贴参考图或添加链接。修改进度里可以筛选并定位到具体问题。每个人的跟进保存在自己的浏览器里，导出后可发给同事导入合并。</p>
+<p>在对应条目下补充意见、粘贴参考图或添加链接。修改进度里可以筛选并定位到具体问题。打开本链接的所有人都能查看意见、参考和进度。大家都能修改进度，只有提交意见或参考的浏览器能编辑、删除该条内容。</p>
 <p>选择角色或修改等级后，可回看原速视频。录音时间标记可供回查。</p></div></details>
 </footer>
 </div>
@@ -290,7 +290,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
       <label class="rvField" id="setLabel">修改进度<select id="setPhase"></select></label>
     </div>
     <p id="editorErr" role="alert"></p>
-    <div class="rvFoot"><small id="saveHint">保存在此浏览器</small><button type="button" data-dismiss class="rvButton">取消</button><button id="saveItem" class="rvButton strong" type="submit">保存</button></div>
+    <div class="rvFoot"><small id="saveHint">保存后所有人可见</small><button type="button" data-dismiss class="rvButton">取消</button><button id="saveItem" class="rvButton strong" type="submit">保存</button></div>
   </form>
 </dialog>
 <dialog class="rvModal" id="progressBox" aria-labelledby="progressTitle">
@@ -298,8 +298,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
   <div id="overview"></div>
   <div class="rvLine" id="projectFilter"><label class="rvField">筛选进度<select id="trackerStatus"></select></label><label class="rvField">筛选内容<select id="trackerType"><option value="">全部记录</option><option value="changed">有跟进</option><option value="note">有新增意见</option><option value="ref">有参考</option><option value="hot">10 分必改</option></select></label></div>
   <div id="progressList"></div>
-  <div class="rvFoot"><small id="savedWhere">只保存在此浏览器</small><button class="rvButton" id="incoming">导入合并</button><input type="file" id="backupFile" accept=".json" hidden><button class="rvButton strong" id="outgoing">导出记录</button></div>
-  <p id="backupStatus" role="status">导出包含新增意见、参考附件和进度。导入时按每条记录的更新时间合并。</p>
+  <div class="rvFoot"><small id="savedWhere">连接团队中…</small></div><p>意见、参考和进度自动同步给所有访问者。</p>
 </dialog>
 <dialog class="rvModal" id="viewer" aria-label="参考预览"><div class="rvHead"><h2>参考预览</h2><button class="rvX" data-dismiss aria-label="关闭">×</button></div><div id="largeMedia"></div></dialog>
 <dialog class="rvModal" id="confirmRemove" aria-labelledby="removePrompt"><h2 id="removePrompt"></h2><p>删除后，原评审内容仍可查看。</p><div class="rvFoot"><button type="button" class="rvButton" data-dismiss>取消</button><button id="removeEntry" class="rvButton danger">删除</button></div></dialog>
@@ -484,9 +483,9 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
   const uploadTypes = ['image/png','image/jpeg','image/webp','image/gif','video/mp4','video/webm'];
   const maxSize = 20*1024*1024;
   const form = $('editForm'), modal = $('editor'), board = $('progressBox');
-  let database = null, editing = null, attachment = null, toRemove = null;
-  let toastTimer, lastSync = 0, saving = false;
-  let channel = null;
+  let editing = null, attachment = null, toRemove = null;
+  let toastTimer, saving = false;
+
   const unique = ()=>crypto.randomUUID?.() || Date.now().toString(36)+Math.random().toString(36).slice(2);
   const phaseOptions = value => columns.map(k=>'<option value="'+k+'"'+(value===k?' selected':'')+'>'+phases[k]+'</option>').join('');
   const dateLabel = value => new Date(value).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
@@ -525,63 +524,141 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
       s.text=normalize([phases[s.phase],s.last?.author,...s.entries.flatMap(x=>[x.author,x.text,x.url,x.filename])].join(' '));
     });
   }
-  function dbWork(readOnly,items=[]){
-    return new Promise((resolve,reject)=>{
-      const tx=database.transaction('updates',readOnly?'readonly':'readwrite');
-      const store=tx.objectStore('updates');
-      let req;
-      try{
-        if(readOnly) req=store.getAll();
-        else for(const item of items)store.put(item);
-      }catch(error){tx.abort();reject(error);return}
-      tx.oncomplete=()=>resolve(req?.result);
-      tx.onabort=()=>reject(tx.error||new Error('写入已中断'));
+  const service='https://vfx-team-sync-7mc4kn.ribbedjay17.chatgpt.site';
+  let clientId=unique(), cursor=0, flight, pollTimer, online=false;
+  try{
+    const key=projectTag+'-device';
+    clientId=localStorage.getItem(key)||clientId;
+    localStorage.setItem(key,clientId);
+  }catch{}
+  function label(message,ok){
+    for(const id of ['storeInfo','savedWhere']){
+      $(id).textContent=message;
+      $(id).style.color=ok?'var(--sea)':'var(--rose)';
+    }
+    $('saveHint').textContent=ok?'保存后所有人可见':'连接中断，请稍后再保存';
+  }
+  async function teamRequest(path,body,type='application/json'){
+    const headers={'X-Review-Client':clientId};
+    if(body)headers['Content-Type']=type;
+    const res=await fetch(service+path,{headers,method:body?'POST':'GET',body,credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(type==='application/json'?12000:90000)});
+    const data=await res.json();
+    if(!res.ok)throw Object.assign(Error(data.error||'提交失败'),{status:res.status});
+    return data;
+  }
+  async function prepareItem(item){
+    const {file,...data}=item;
+    if(file?.startsWith('data:')){
+      const [prefix,b64]=file.split(',');
+      const type=prefix.slice(5,-7);
+      const raw=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+      data.asset=(await teamRequest('/refs',raw,type)).id;
+    }
+    return data;
+  }
+  async function hydrate(x){
+    if(!x.asset)return x;
+    if(!/^[0-9a-f]{64}$/.test(x.asset))throw Error('附件编号无效');
+    x.file=service+'/refs/'+x.asset;
+    const old=dbEntries.get(x.uuid);
+    if(old?.asset===x.asset)x.picture=old.picture;
+    else{
+      const info=await fetch(x.file,{method:'HEAD',credentials:'omit',signal:AbortSignal.timeout(8000)});
+      if(!info.ok)throw Error('附件读取失败');
+      x.picture=info.headers.get('content-type')?.startsWith('image/');
+    }
+    return x;
+  }
+  async function pull(){
+    let more=true;
+    const changed=new Set();
+    let next=cursor;
+    const pending=[];
+    while(more){
+      const page=await teamRequest('/updates?after='+next);
+      pending.push(...await Promise.all(page.updates.map(hydrate)));
+      next=page.after;
+      more=page.more;
+    }
+    for(const item of pending){
+      dbEntries.set(item.uuid,item);
+      changed.add(positions.get(item.key));
+    }
+    if(changed.size){indexUpdates();refreshCards(changed)}
+    cursor=next;
+    if(!online)label('● 实时同步中',true);
+    online=true;
+  }
+  function schedule(){
+    clearTimeout(pollTimer);
+    pollTimer=setTimeout(()=>sync().catch(()=>{}),document.hidden?15000:online?1500:3500);
+  }
+  function sync(){
+    if(!flight){
+      flight=pull().catch(e=>{
+        online=false;
+        label('同步中断 · 重连中',false);
+        throw e;
+      }).finally(()=>{flight=null;schedule()});
+    }
+    return flight;
+  }
+  async function persist(items,migrate=false){
+    const op=unique();
+    try{
+      const body=JSON.stringify({op,items:await Promise.all(items.map(prepareItem)),migrate});
+      try{await teamRequest('/updates',body)}
+      catch(e){if(e.status)throw e;await teamRequest('/updates',body)}
+    }catch(e){
+      sync().catch(()=>{});
+      throw e;
+    }
+    if(flight)await flight.catch(()=>{});
+    await sync().catch(()=>toast('已提交，等待重新连接。',true));
+  }
+  async function previousRecords(){
+    const db=await new Promise((ok,fail)=>{
+      const req=indexedDB.open(projectTag,1);
+      req.onupgradeneeded=()=>req.result.createObjectStore('updates',{keyPath:'uuid'});
+      req.onsuccess=()=>ok(req.result);
+      req.onerror=()=>fail(req.error);
     });
+    try{
+      return await new Promise((ok,fail)=>{
+        const req=db.transaction('updates','readonly').objectStore('updates').getAll();
+        req.onsuccess=()=>ok(req.result);
+        req.onerror=()=>fail(req.error);
+      });
+    }finally{db.close()}
+  }
+  async function checkLegacy(){
+    let old;
+    try{old=(await previousRecords()).filter(x=>!x.deleted)}catch{return}
+    if(!old.length)return;
+    const marker=projectTag+'-shared-'+old.length+'-'+Math.max(...old.map(x=>x.updated));
+    try{if(localStorage.getItem(marker))return}catch{}
+    const button=$('shareOld');
+    button.hidden=false;
+    button.textContent='共享本机旧记录（'+old.length+'）';
+    button.onclick=async()=>{
+      if(!confirm('将旧版浏览器里的意见、参考附件和进度共享给所有访问者？已有的团队修改优先。'))return;
+      button.disabled=true;
+      try{
+        for(const item of old)await persist([readUpdate(item)],true);
+        try{localStorage.setItem(marker,'1')}catch{}
+        button.hidden=true;
+        toast('旧记录已合并到团队评审');
+      }catch(e){toast(persistProblem(e),true)}
+      finally{button.disabled=false}
+    };
   }
   async function initStorage(){
-    try{
-      database=await new Promise((resolve,reject)=>{
-        const opener=indexedDB.open(projectTag,1);
-        opener.onupgradeneeded=()=>opener.result.createObjectStore('updates',{keyPath:'uuid'});
-        opener.onsuccess=()=>resolve(opener.result);
-        opener.onerror=()=>reject(opener.error);
-      });
-      await refreshStorage();
-      if(typeof BroadcastChannel==='function'){
-        channel=new BroadcastChannel(projectTag);
-        channel.onmessage=()=>refreshStorage().catch(()=>toast('读取其他标签页的跟进失败，请刷新页面。',true));
-      }
-      database.onversionchange=()=>{database.close();database=null;storeLabel()};
-    }catch{
-      database=null;
-      toast('当前浏览器禁止本地存储。关闭前请导出记录。',true);
-    }
-    storeLabel();
+    for(const evt of ['online','focus','pageshow'])window.addEventListener(evt,()=>sync().catch(()=>{}));
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync().catch(()=>{})});
+    checkLegacy();
+    await sync().catch(()=>{});
   }
-  function storeLabel(){
-    const s=database?'已启用本地保存':'仅当前页面，关闭前请导出';
-    $('storeInfo').textContent=s;
-    $('savedWhere').textContent=database?'保存在此浏览器，可导出给同事':'关闭前请导出记录';
-    $('saveHint').textContent=database?'保存到此浏览器':'仅当前页面，记得导出';
-  }
-  async function refreshStorage(){
-    const pass=++lastSync;
-    const values=await dbWork(true);
-    if(pass!==lastSync)return;
-    dbEntries.clear();
-    for(const item of values)dbEntries.set(item.uuid,item);
-    indexUpdates();
-    if(values.length||pass>1)refreshCards();
-  }
-  async function persist(items){
-    if(!items.length)return;
-    if(database)await dbWork(false,items);
-    ++lastSync;
-    for(const item of items)dbEntries.set(item.uuid,item);
-    indexUpdates();refreshCards();
-    if(database)channel?.postMessage('saved');
-  }
-  function refreshCards(){
+  function refreshCards(changed){
     updateCounts();
     if(board.open)displayTracker();
     if($('progressFilter').value||$('search').value.trim()){
@@ -595,7 +672,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     }
     for(const section of $('cards').querySelectorAll('.follow')){
       const r=rows[Number(section.dataset.row)];
-      section.innerHTML=innerFollow(r);
+      if(!changed||changed.has(r.i)){section.innerHTML=innerFollow(r);section.querySelector("select.rvSelect").value=records[r.i].phase;}
     }
     flagRows();
   }
@@ -631,11 +708,11 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
   const referenceIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.6"/><path d="m4 17 5-4 3 2 4-5 5 6"/></svg>';
   function entryHtml(x){
     const note=x.kind==='note';
-    const tool=(action,name)=>'<button type="button" class="rvMinor" data-act="'+action+'" data-key="'+esc(x.uuid)+'">'+name+'</button>';
+    const tool=(action,name)=>!x.mine?'':'<button type="button" class="rvMinor" data-act="'+action+'" data-key="'+esc(x.uuid)+'">'+name+'</button>';
     let content=x.text?'<p>'+esc(x.text)+'</p>':'';
     if(x.url)content+='<a class="rvLink" rel="noopener noreferrer nofollow" href="'+esc(x.url)+'" target="_blank">查看参考 · '+esc(new URL(x.url).host)+'</a>';
     if(x.file){
-      content+=x.file.startsWith('data:image/')?'<button type="button" data-act="view" class="rvPic" data-key="'+esc(x.uuid)+'" aria-label="放大参考图"><img loading="lazy" alt="'+esc(x.filename||'参考图')+'" src="'+x.file+'"></button>':'<video controls muted playsinline preload="metadata" aria-label="参考视频" src="'+x.file+'"></video>';
+      content+=(x.picture||x.file.startsWith('data:image/'))?'<button type="button" data-act="view" class="rvPic" data-key="'+esc(x.uuid)+'" aria-label="放大参考图"><img loading="lazy" alt="'+esc(x.filename||'参考图')+'" src="'+x.file+'"></button>':'<video controls muted playsinline preload="metadata" aria-label="参考视频" src="'+x.file+'"></video>';
     }
     return '<div class="rvEntry" data-kind="'+x.kind+'"><div class="rvItemHead"><b>'+(note?'补充意见':'参考')+'</b><span>'+esc(x.author||'匿名')+'</span><time>'+esc(dateLabel(x.updated))+'</time>'+tool('edit','编辑')+tool('remove','删除')+'</div>'+content+'</div>';
   }
@@ -649,17 +726,17 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
   function follow(r){return '<section class="follow" data-row="'+r.i+'">'+innerFollow(r)+'</section>'}
   function makePhase(i,phase,author){
     const key=keys[i];
-    return {kind:'state',uuid:'phase:'+key,key,phase,author,updated:Date.now()};
+    return {base:records[i].last?.revision||0,kind:'state',uuid:'phase:'+key,key,phase,author,updated:Date.now()};
   }
   function persistProblem(e){
-    return e?.name==='QuotaExceededError'?'浏览器空间不足，请先导出备份或缩小附件。':'未保存成功，请检查浏览器存储权限。';
+    return e.status?e.message:'未确认保存，请检查网络后重试。';
   }
   async function changePhase(i,el){
     if(el.value===records[i].phase)return;
-    el.disabled=true;
+    const phaseUpdate=makePhase(i,el.value,getName());el.disabled=true;
     try{
       await readyReview;
-      await persist([makePhase(i,el.value,getName())]);
+      await persist([phaseUpdate]);
       toast(rows[i].name+' · '+rows[i].part+'　'+phases[records[i].phase]);
     }catch(e){el.value=records[i].phase;toast(persistProblem(e),true)}
     finally{el.disabled=false}
@@ -670,7 +747,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
   }
   function showSample(){
     const x=attachment;
-    $('sample').innerHTML=x?(x.file.startsWith('data:image/')?'<img alt="参考图预览" src="'+x.file+'">':'<video muted playsinline controls src="'+x.file+'"></video>')+'<small>'+esc(x.filename)+'</small><button class="rvMinor" type="button" id="undoFile">移除附件</button>':'';
+    $('sample').innerHTML=x?((x.picture||x.file.startsWith('data:image/'))?'<img alt="参考图预览" src="'+x.file+'">':'<video muted playsinline controls src="'+x.file+'"></video>')+'<small>'+esc(x.filename)+'</small><button class="rvMinor" type="button" id="undoFile">移除附件</button>':'';
     if(x)$('undoFile').onclick=clearAttachment;
   }
   let fileTicket=0;
@@ -696,7 +773,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     stop();update();
     const row=rows[i],isRef=kind==='ref';
     form.reset();clearAttachment();++fileTicket;
-    editing={i,kind,existing,phase:records[i].phase};
+    editing={i,kind,existing,phase:records[i].phase,base:records[i].last?.revision||0};
     $('editorTitle').textContent=(existing?'编辑':'添加')+kinds[kind];
     $('locationHint').textContent=[row.name,row.part,row.video].filter(Boolean).join(' · ');
     $('wordLabel').textContent=isRef?'参考说明':'修改意见';
@@ -705,10 +782,10 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     $('words').value=existing?.text||'';
     $('signature').value=existing?.author??getName();
     $('webref').value=existing?.url||'';
-    $('setPhase').innerHTML=phaseOptions(records[i].phase);
+    $('setPhase').innerHTML=phaseOptions(records[i].phase);$('setPhase').value=records[i].phase;
     $('setLabel').hidden=isRef;
     $('refFields').hidden=!isRef;
-    if(existing?.file)attachment={file:existing.file,filename:existing.filename};
+    if(existing?.file)attachment={file:existing.file,asset:existing.asset,picture:existing.picture,filename:existing.filename};
     showSample();
     $('saveItem').textContent=existing?'保存修改':isRef?'保存参考':'保存意见';
     $('saveItem').disabled=false;
@@ -741,10 +818,10 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
       await readyReview;
       if(existing&&dbEntries.get(existing.uuid)?.updated!==existing.updated)throw new Error('这条记录已经更新，请关闭后重新编辑。');
       const now=Math.max(Date.now(),(existing?.updated||0)+1);
-      const changes=[{uuid:existing?.uuid||'entry:'+unique(),key:keys[i],kind,author,text,url,created:existing?.created||now,updated:now,...(attachment||{})}];
-      if(kind==='note'&&$('setPhase').value!==phase)changes.push(makePhase(i,$('setPhase').value,author));
+      const changes=[{base:existing?.revision||0,uuid:existing?.uuid||'entry:'+unique(),key:keys[i],kind,author,text,url,created:existing?.created||now,updated:now,...(attachment||{})}];
+      if(kind==='note'&&$('setPhase').value!==phase)changes.push({...makePhase(i,$('setPhase').value,author),base:editing.base});
       await persist(changes);rememberName(author);modal.close();
-      toast((kind==='ref'?'参考':'意见')+(existing?'已更新':'已添加')+(database?'':'，请在离开前导出'));
+      toast((kind==='ref'?'参考':'意见')+(existing?'已更新':'已添加'));
     }catch(err){warn.textContent=err.message.startsWith('这条记录')?err.message:persistProblem(err)}
     finally{saving=false;$('saveItem').disabled=false}
   };
@@ -770,7 +847,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     if(!toRemove)return;
     const {uuid,key,kind,updated}=toRemove;
     if(dbEntries.get(uuid)?.updated!==updated){$('confirmRemove').close();toast('该项已更新，请先核对最新内容。',true);return}
-    try{await persist([{uuid,key,kind,updated:Math.max(Date.now(),updated+1),deleted:true}]);$('confirmRemove').close();toast('已删除'+kinds[kind])}
+    try{await persist([{base:toRemove.revision,uuid,key,kind,updated:Math.max(Date.now(),updated+1),deleted:true}]);$('confirmRemove').close();toast('已删除'+kinds[kind])}
     catch(e){$('removePrompt').textContent=persistProblem(e)}
   };
   $('cards').onchange=e=>{
@@ -821,7 +898,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
       return {kind,key,uuid,updated,author:e.author,phase:e.phase};
     if(!['ref','note'].includes(kind)||!/^entry:[a-zA-Z0-9-]{6,65}$/.test(uuid))throw Error('文件内有无法识别的记录。');
     if(e.deleted===true)return {uuid,key,kind,updated,deleted:true};
-    if(!Number.isSafeInteger(e.created)||e.created<=0||plainFields.some(k=>e[k]!==undefined&&typeof e[k]!=='string'))throw Error('记录字段有误，请重新导出。');
+    if(!Number.isSafeInteger(e.created)||e.created<=0||plainFields.some(k=>e[k]!==undefined&&typeof e[k]!=='string'))throw Error('记录字段有误，请核对旧记录。');
     const {author='',text='',url='',filename=''}=e;
     if(author.length>32||text.length>4000||url.length>2048||filename.length>256||(url&&!address(url)))throw Error('记录过长或参考网址无法使用。');
     const result={uuid,key,kind,updated,created:e.created,author,text,url:address(url)};
@@ -834,54 +911,10 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     if(kind==='note'&&!text.trim()||kind==='ref'&&!url&&!text.trim()&&!e.file)throw Error('记录内容为空。');
     return result;
   }
-  function newer(list){
-    const changes=new Map();
-    for(const x of list){
-      const old=changes.get(x.uuid)||dbEntries.get(x.uuid);
-      if(old&&(old.key!==x.key||old.kind!==x.kind))throw Error('条目编号冲突，合并已停止。');
-      if(!old||old.updated<x.updated)changes.set(x.uuid,x);
-    }
-    return Array.from(changes.values());
-  }
-  function reportBackup(message,problem=false){
-    $('backupStatus').classList.toggle('problem',problem);
-    $('backupStatus').textContent=message;
-  }
-  $('outgoing').onclick=async()=>{
-    try{
-      await readyReview;
-      const exported={project:backupTag,version:1,when:new Date().toISOString(),updates:Array.from(dbEntries.values())};
-      const blob=new Blob([JSON.stringify(exported)],{type:'application/json'});
-      const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-      a.download='特效评审跟进-'+new Date().toISOString().replace(/[T:]/g,'-').slice(0,19)+'.json';
-      document.body.append(a);a.click();a.remove();
-      setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-      reportBackup('已导出跟进记录和参考附件。另一台设备可用「导入合并」接收。');
-    }catch{reportBackup('导出失败，请检查附件大小和可用内存。',true)}
-  };
-  $('incoming').onclick=()=>$('backupFile').click();
-  $('backupFile').onchange=async e=>{
-    const file=e.target.files[0];e.target.value='';
-    if(!file)return;
-    try{
-      await readyReview;
-      if(file.size>256*1024*1024)throw Error('文件超过 256 MB，浏览器无法安全合并。');
-      let data;
-      try{data=JSON.parse(await file.text())}catch{throw Error('请选择从修改进度页导出的 JSON 文件。')}
-      if(!data||data.project!==backupTag||data.version!==1||!Array.isArray(data.updates))throw Error('请选择本项目的跟进记录文件。');
-      const changes=newer(data.updates.map(readUpdate));
-      if(!changes.length){reportBackup('本机已有最新记录。');return}
-      const n=changes.filter(x=>x.deleted).length;
-      if(!confirm('合并 '+changes.length+' 项更新？其中含 '+n+' 项删除。相同记录保留更新时间较晚的一版。'))return;
-      await persist(changes);
-      reportBackup('已合并 '+changes.length+' 项更新。');
-    }catch(e){reportBackup(e.name==='QuotaExceededError'?persistProblem(e):e.message,true)}
-  };
   indexUpdates();
   updateCounts();
   const readyReview=initStorage();
 
-  $('showBackup').onclick=()=>{$('showProgress').click();$('outgoing').focus()};
   function plainScore(r){
     const s=txt(r.score).trim();
     return (/^[≥><约]?\d+(?:[–—~\-]\d+)?$/.test(s)?s+' 分':s||'未报分');
