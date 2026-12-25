@@ -228,7 +228,29 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
 .rvModal [hidden]{display:none!important}.rvModal input,.rvModal select,.rvModal textarea{box-sizing:border-box}.rvEntry .rvItemHead span{max-width:50%;overflow-wrap:anywhere}.rvMinor,.rvButton{cursor:pointer}#cards .follow,.sheet[data-preview=true] .follow{cursor:default}.sheet[data-preview=true] .follow :where(button,select){cursor:pointer}.rvField span{overflow-wrap:anywhere}.rvField{min-width:0}.rvLine{display:flex;align-items:center}.rvLine select{min-height:40px}#showProgress:hover{background:#f5faf9}#cards .rvEntry,.rvLog{min-width:0;max-width:100%}.rvSelect{min-width:88px}#projectFilter .rvField{margin-block:8px}.rvField[hidden]{display:none!important}#review[hidden]{display:none!important}.frame header .tab{flex-shrink:0}.rvEntry .rvItemHead time{white-space:nowrap}
 @media(max-width:790px){.rvModal .rvFoot{gap:6px}.follow .rvActions .rvButton{flex-shrink:0}.rvActions .rvSelect{margin-left:auto}#bar .search{flex:1 1 155px}#bar>.search input{min-width:0}.rvModal .rvTotal span{font-size:12px}.rvToolbar{justify-content:flex-end}}
 
-#guide #storeInfo{font-weight:600;background:transparent;padding:2px;border:0;cursor:pointer}#guide #storeInfo:hover{text-decoration:underline}#guide .rvToolbar{white-space:normal}</style>
+#guide #storeInfo{font-weight:600;background:transparent;padding:2px;border:0;cursor:pointer}#guide #storeInfo:hover{text-decoration:underline}#guide .rvToolbar{white-space:normal}
+.gradeSlot{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end;max-width:64%;font-size:12px}
+.gradeSlot .rvMinor{font-weight:600;color:var(--sea);padding:5px 2px;white-space:nowrap}
+.gradeSlot small{color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+#gradeBox{max-width:468px}
+.scoreInfo{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;background:#eff7f5;padding:12px 14px;border-radius:10px;color:var(--muted);font-size:13px}
+.scoreInfo strong{color:var(--sea);font-size:14px}
+.gradeGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0 10px}
+.gradeGrid button{min-height:44px;border-radius:10px;border:1px solid #cbdedb;background:white;font-size:17px;color:var(--ink);font-weight:650;cursor:pointer}
+.gradeGrid button:hover{background:#eef8f5;border-color:var(--sea)}
+.gradeGrid button[data-value="10"]{color:var(--rose)}
+.gradeGrid button[data-value="none"],.gradeGrid button[data-value="reset"]{font-size:13px;font-weight:500}
+.gradeGrid button[data-value="none"]{grid-column:span 2}
+.gradeGrid button[data-value="reset"]{grid-column:span 3}
+.gradeGrid button[aria-pressed=true]{background:#006d64;color:#fff;border-color:#006d64}
+.gradeGrid button[data-value="10"][aria-pressed=true]{background:#b34435;border-color:#b34435}
+.gradeFootnote,#gradeHint{font-size:12px;line-height:1.65;color:var(--muted)}
+#gradeWarn:not(:empty){color:var(--rose);font-size:13px;line-height:1.7}
+#gradeAuthor{min-width:0;padding:9px 12px;border:1px solid #c4d8d3;border-radius:9px;font:inherit;color:var(--ink)}
+#gradeBox .rvField{margin:15px 0}
+#gradeLocation{overflow-wrap:anywhere}
+@media(max-width:540px){#gradeBox{padding:18px 15px}.gradeGrid{gap:6px}#gradeHint{flex-basis:100%}.gradeSlot{gap:4px}.gradeSlot small{flex-basis:100%;text-align:right}}
+</style>
 </head>
 <body>
 <div class="frame">
@@ -266,8 +288,8 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
 <section id="themes" hidden><h2>共性意见</h2><p class="lead">按讨论中反复提到的问题归纳。带下划线的角色名可回到对应记录。</p><div id="themeList"></div></section>
 <footer id="guide"><span><b>10</b> 必改　6 及格，最好改　5 可改可不改<span class="long">　·　未报分的保留原意</span></span>
 <div class="rvToolbar"><button type="button" aria-live="polite" id="storeInfo" title="点击重新连接">连接团队中…</button><button class="rvMinor" hidden type="button" id="shareOld"></button></div><details><summary>对照说明</summary><div class="info">
-<p>意见按角色在原片里的出场顺序整理。分数指修改等级，分数越高越需要改。红点表示该角色有单项 10 分。明确要改包含 10 分和口头明确要改的记录。未报分的条目没有推算分数。未定位表示暂时无法将具体发言归到这位角色。</p>
-<p>在对应条目下补充意见、粘贴参考图或添加链接。修改进度里可以筛选并定位到具体问题。打开本链接的所有人都能查看意见、参考和进度。大家都能修改进度，只有提交意见或参考的浏览器能编辑、删除该条内容。</p>
+<p>意见按角色在原片里的出场顺序整理。在每条评审右上角点「修改评分」即可改分，也可恢复原评。分数指修改等级，分数越高越需要改。红点表示该角色有单项 10 分。明确要改包含 10 分和口头明确要改的记录。未报分的条目没有推算分数。未定位表示暂时无法将具体发言归到这位角色。</p>
+<p>在对应条目下补充意见、粘贴参考图或添加链接。修改进度里可以筛选并定位到具体问题。打开本链接的所有人都能查看意见、参考和进度。大家都能修改评分和进度，只有提交意见或参考的浏览器能编辑、删除该条内容。</p>
 <p>选择角色或修改等级后，可回看原速视频。录音时间标记可供回查。</p></div></details>
 </footer>
 </div>
@@ -291,6 +313,17 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     </div>
     <p id="editorErr" role="alert"></p>
     <div class="rvFoot"><small id="saveHint">保存后所有人可见</small><button type="button" data-dismiss class="rvButton">取消</button><button id="saveItem" class="rvButton strong" type="submit">保存</button></div>
+  </form>
+</dialog>
+<dialog class="rvModal" id="gradeBox" aria-labelledby="gradeTitle">
+  <form id="gradeForm">
+    <div class="rvHead"><div><small id="gradeLocation"></small><h2 id="gradeTitle">修改评分</h2></div><button type="button" class="rvX" data-dismiss aria-label="关闭">×</button></div>
+    <div class="scoreInfo"><span id="gradeSource"></span><strong id="gradeCurrent"></strong></div>
+    <div class="gradeGrid" id="gradeChoices" role="group" aria-label="选择修改等级"></div>
+    <div class="gradeFootnote">分数越高，越需要修改。10 分必改，6 分建议改，5 分可改可不改。</div>
+    <label class="rvField">署名（可选）<input id="gradeAuthor" maxlength="32" autocomplete="off" placeholder="姓名或昵称"></label>
+    <div id="gradeWarn" role="alert"></div>
+    <div class="rvFoot"><small id="gradeHint">保存后团队可见</small><button type="button" data-dismiss class="rvButton">取消</button><button id="gradeSave" type="submit" class="rvButton strong" disabled>保存评分</button></div>
   </form>
 </dialog>
 <dialog class="rvModal" id="progressBox" aria-labelledby="progressTitle">
@@ -355,7 +388,8 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
   const normalize=s=>txt(s).toLowerCase().replace(/\s+/g,'');
   rows.forEach((r,i)=>{
     r.id=Number(r.id);r.i=i;
-    r._text=normalize([r.id,pad(r.id),r.name,r.skill,r.part,r.issue,r.idea,r.score,r.rec,r.video,r.note].join(' '));
+    r.sourceScore=r.score;
+    r._text=normalize([r.id,pad(r.id),r.name,r.skill,r.part,r.issue,r.idea,r.rec,r.video,r.note].join(' '));
     if(!people.has(r.id))people.set(r.id,{id:r.id,name:r.id?r.name:'通用议题',skill:r.skill,records:[]});
     const person=people.get(r.id);person.records.push(r);
     if(!person.skill&&r.skill)person.skill=r.skill;
@@ -472,6 +506,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
   modeBar.addEventListener('click',e=>{let b=e.target.closest('[data-mode]');if(b){filter=Number(b.dataset.mode);if(filter===1||filter===2)person=-1;render()}});
   $('search').oninput=()=>{const query=normalize($('search').value);const match=ordered.find(p=>normalize(p.name)===query||p.id&&(pad(p.id)===query||String(p.id)===query));if(match)person=match.id;render()};
   // 项目内用角色编号与评审项名称定位，筛选、排序都不会改变记录归属。
+  function isTeamField(x){return x.kind==='state'||x.kind==='rating'}
   const phases = { todo:'待修改', doing:'修改中', verify:'待验收', done:'已完成', skip:'暂不改' };
   const columns = Object.keys(phases);
   const kinds = { note:'意见', ref:'参考' };
@@ -510,18 +545,84 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
   function getName(){
     try{return localStorage.getItem(projectTag+'-name')||''}catch{return ''}
   }
+  const gradeDialog=$('gradeBox');
+  gradeDialog.querySelectorAll('[data-dismiss]').forEach(b=>b.onclick=()=>{if(!saving)gradeDialog.close()});
+  const gradeChoices=$('gradeChoices');
+  const gradeKey=i=>'rating:'+keys[i];
+  let gradeEdit=null;
+  function gradeText(r){
+    const g=records[r.i].grade;
+    const original=g&&g.value!==null?'<small>原评 '+esc(r.sourceScore)+'</small>':'';
+    const detail=g?.pending?'评分待发':g?.value!=null?(g.author||'匿名')+' · '+dateLabel(g.updated):'';
+    const tone=hot(r)?'hot':must(r)||/^[≥]?[89]/.test(r.score)?'high':'';
+    return '<div class="gradeSlot" title="'+esc(detail)+'"><span class="rating '+tone+'">'+esc(plainScore(r))+'</span>'+
+      '<button type="button" class="rvMinor" data-rate="'+r.i+'" aria-label="'+esc(r.name+' · '+r.part+' 修改评分')+'">修改评分</button>'+
+      (g?.pending?'<small>本机待发</small>':original)+'</div>';
+  }
+  function currentGrade(i){
+    const value=records[i].grade?.value;
+    return value==='unrated'?'none':value==null?'reset':String(value);
+  }
+  function markGrade(choice){
+    gradeEdit.choice=choice;
+    for(const btn of gradeChoices.children)btn.setAttribute('aria-pressed',String(btn.dataset.value===choice));
+    $('gradeSave').disabled=choice===currentGrade(gradeEdit.i);
+  }
+  function openGrade(i){
+    const r=rows[i],g=records[i].grade;
+    gradeEdit={i,base:g?.revision||0};
+    $('gradeLocation').textContent=r.name+' · '+r.part;
+    $('gradeSource').textContent='原评 '+r.sourceScore;
+    $('gradeCurrent').textContent='当前 '+plainScore(r);
+    $('gradeAuthor').value=getName();
+    $('gradeHint').textContent=!online?'断线时暂存本机，重连后自动提交':g?.author?g.author+' · '+dateLabel(g.updated):'保存后团队可见';
+    $('gradeWarn').textContent='';
+    const options=[...Array.from({length:10},(_,k)=>[String(k+1),String(k+1)]),['none','未报分'],['reset','恢复原评']];
+    gradeChoices.innerHTML=options.map(([v,t])=>'<button type="button" data-value="'+v+'">'+t+'</button>').join('');
+    markGrade(currentGrade(i));
+    gradeDialog.showModal();
+    gradeChoices.querySelector('[aria-pressed="true"]').focus();
+  }
+  gradeChoices.onclick=e=>{
+    const btn=e.target.closest('button[data-value]');
+    if(btn&&!saving)markGrade(btn.dataset.value);
+  };
+  $('gradeForm').onsubmit=async e=>{
+    e.preventDefault();
+    if(!gradeEdit||saving||$('gradeSave').disabled)return;
+    const {i,choice,base}=gradeEdit;
+    const author=$('gradeAuthor').value.trim(),value=choice==='reset'?null:choice==='none'?'unrated':Number(choice);
+    saving=true;$('gradeSave').disabled=true;
+    try{
+      await readyReview;
+      if((records[i].grade?.revision||0)!==base)throw Object.assign(Error('评分已更新'),{status:409});
+      const sent=await persist([{kind:'rating',uuid:gradeKey(i),key:keys[i],base,value,author,updated:Date.now()}]);
+      rememberName(author);gradeDialog.close();
+      toast(sent===false?'评分已暂存在本机，联网后自动提交':rows[i].name+' · '+rows[i].part+'　'+(choice==='reset'?'已恢复原评':choice==='none'?'未报分':choice+' 分'));
+    }catch(err){
+      if(err.status===409){
+        await sync().catch(()=>{});
+        gradeEdit.base=records[i].grade?.revision||0;
+        $('gradeCurrent').textContent='当前 '+plainScore(rows[i]);
+        $('gradeWarn').textContent='同事刚刚改过评分，请核对当前分数，再确认是否保存。';
+      }else $('gradeWarn').textContent=persistProblem(err);
+    }finally{saving=false;if(gradeDialog.open)markGrade(choice)}
+  };
   function indexUpdates(){
-    records.forEach(s=>{s.phase='todo';s.entries=[];s.last=null});
+    records.forEach(s=>{s.phase='todo';s.entries=[];s.last=null;s.grade=null});
     for(const x of dbEntries.values()){
       const i=positions.get(x.key);
       if(i==null||x.deleted)continue;
       const s=records[i];
       if(x.kind==='state'){s.phase=x.phase;s.last=x}
+      else if(x.kind==='rating')s.grade=x;
       else s.entries.push(x);
     }
     records.forEach((s,i)=>{
       s.entries.sort((x,y)=>x.created-y.created||x.uuid.localeCompare(y.uuid));
-      s.text=normalize([phases[s.phase],s.last?.author,...s.entries.flatMap(x=>[x.author,x.text,x.url,x.filename])].join(' '));
+      const r=rows[i],v=s.grade?.value;
+      r.score=v==null?r.sourceScore:v==='unrated'?'未报分':String(v);
+      s.text=normalize([r.score,plainScore(r),s.grade?.author,phases[s.phase],s.last?.author,...s.entries.flatMap(x=>[x.author,x.text,x.url,x.filename])].join(' '));
     });
   }
   const service='https://medical-crawdad-d2f30cij9185bb8c-1578133656.ap-shanghai.app.tcloudbase.com/reviewboard';
@@ -640,7 +741,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
   }
   function displayLocal(changed){
     for(const i of changed){
-      for(const id of ['phase:'+keys[i],...records[i].entries.map(e=>e.uuid)]){
+      for(const id of ['phase:'+keys[i],gradeKey(i),...records[i].entries.map(e=>e.uuid)]){
         if(snapshot.has(id))dbEntries.set(id,snapshot.get(id));
         else dbEntries.delete(id);
       }
@@ -648,12 +749,15 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     for(const {items} of localQueue.values()){
       for(const x of items){
         const i=positions.get(x.key);
-        if(!changed.has(i)||snapshot.has(x.uuid)&&x.kind!=='state')continue;
+        if(!changed.has(i)||snapshot.has(x.uuid)&&!isTeamField(x))continue;
         if(x.kind==='state'&&(snapshot.get(x.uuid)?.revision||0)!==x.base)continue;
         dbEntries.set(x.uuid,{...x,mine:false,pending:true,revision:x.base});
       }
     }
-    if(changed.size){indexUpdates();refreshCards(changed)}
+    if(changed.size){
+      const scoreChanged=[...changed].some(i=>(records[i]?.grade||null)!==(dbEntries.get(gradeKey(i))||null));
+      indexUpdates();refreshCards(changed,scoreChanged)
+    }
   }
   function networkLabel(){
     const n=localQueue.size;
@@ -691,7 +795,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
       if(list.length||changed.size)displayLocal(changed);
       const acknowledged=new Map();
       for(const {op,items} of list){
-        const state=items.find(x=>x.kind==='state');
+        const state=items.find(isTeamField);
         const previous=state&&acknowledged.get(state.uuid);
         const batch=previous&&previous.base===state.base
           ?items.map(x=>x===state?{...x,base:previous.revision}:x):items;
@@ -700,18 +804,18 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
         catch(e){
           if(e.status!==409)throw e;
           accepted=false;
-          const rest=items.filter(x=>x.kind!=='state');
+          const rest=items.filter(x=>!isTeamField(x));
           if(rest.length===items.length)throw e;
           if(rest.length)await sendBatch(rest,false,op+'-note');
           const i=positions.get(items[0].key);
-          toast(rows[i].name+' · '+rows[i].part+' 的进度已有更新，已保留团队进度，请重新核对。',true);
+          toast(rows[i].name+' · '+rows[i].part+(state?.kind==='rating'?' 的评分已有人更新，请核对团队评分。':' 的进度已有更新，已保留团队进度，请重新核对。'),true);
         }
         await transaction('readwrite',s=>s.delete(op));
         localQueue.delete(op);
         await pull();
         if(state&&accepted){
           const current=snapshot.get(state.uuid);
-          if(current?.mine&&current.phase===state.phase)acknowledged.set(state.uuid,{base:state.base,revision:current.revision});
+          if(current?.mine&&(state.kind==='rating'?current.value===state.value:current.phase===state.phase))acknowledged.set(state.uuid,{base:state.base,revision:current.revision});
         }
       }
       networkLabel();
@@ -719,7 +823,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
   }
   async function persist(items,migrate=false){
     const op=unique();
-    const canQueue=!migrate&&items.every(x=>!x.deleted&&(x.kind==='state'||!x.base));
+    const canQueue=!migrate&&items.every(x=>!x.deleted&&(isTeamField(x)||!x.base));
     if(canQueue&&!online&&localStore)return enqueue(items,op);
     try{
       await sendBatch(items,migrate,op);
@@ -787,9 +891,16 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     checkLegacy();
     await sync().catch(()=>{});
   }
-  function refreshCards(changed){
+  function refreshCards(changed,scoreChanged=false){
     updateCounts();
     if(board.open)displayTracker();
+    if(scoreChanged){
+      $('stats').querySelector('span:last-child strong').textContent=rows.filter(hot).length;
+      const offset=$('center').scrollTop, before=person;
+      render(true);
+      if(person===before)$('center').scrollTop=offset;
+      return;
+    }
     if($('progressFilter').value||$('search').value.trim()){
       const prev=current?.i,scroll=$('center').scrollTop;
       render();
@@ -827,7 +938,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
   function inScope(r,mode){
     const s=records[r.i];
     if(!mode)return true;
-    if(mode==='changed')return !!s.last||s.entries.length>0;
+    if(mode==='changed')return !!s.last||s.grade?.value!=null||s.entries.length>0;
     if(mode==='note'||mode==='ref')return s.entries.some(e=>e.kind===mode);
     if(mode==='hot')return hot(r);
     return s.phase===mode;
@@ -998,7 +1109,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     const filtered=rows.filter(r=>inScope(r,$('trackerStatus').value)&&inScope(r,$('trackerType').value));
     $('progressList').innerHTML=filtered.map(r=>{
       const s=records[r.i],n=s.entries.filter(refsEnabled).length;
-      return '<button type="button" class="rvJump" data-jump="'+r.i+'"><b>'+esc(r.name)+'</b><span>'+esc(r.part)+'</span><small>意见 '+(s.entries.length-n)+'　参考 '+n+'</small><span class="rvPill" data-s="'+s.phase+'">'+phases[s.phase]+'</span></button>';
+      return '<button type="button" class="rvJump" data-jump="'+r.i+'"><b>'+esc(r.name)+'</b><span>'+esc(r.part)+'</span><small>'+esc(plainScore(r))+'　意见 '+(s.entries.length-n)+'　参考 '+n+'</small><span class="rvPill" data-s="'+s.phase+'">'+phases[s.phase]+'</span></button>';
     }).join('')||'<p class="empty">当前条件下没有记录</p>';
   }
   $('trackerStatus').innerHTML='<option value="">全部进度</option>'+phaseOptions('');
@@ -1054,13 +1165,13 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     const parts=[];
     if(video)parts.push(action(r,'video','看原片',r.video));
     if(audio)parts.push(action(r,'audio','听讨论',r.rec));else if(r.rec)parts.push('<span class="loc">'+esc(r.rec==='未定位'?'暂无可对应的录音':'录音时间　'+r.rec)+'</span>');
-    return '<article class="sheet" data-preview="'+!!video+'" data-i="'+r.i+'"><div class="titleRow"><h3>'+esc(r.part)+'</h3><span class="rating '+(hot(r)?'hot':must(r)||/^[≥]?[89]/.test(r.score)?'high':'')+'">'+esc(plainScore(r))+'</span></div>'+
+    return '<article class="sheet" data-preview="'+!!video+'" data-i="'+r.i+'"><div class="titleRow"><h3>'+esc(r.part)+'</h3>'+gradeText(r)+'</div>'+
     (r.issue?'<p class="txt judge">'+esc(r.issue)+'</p>':'')+
     (r.idea?'<p class="txt idea"><b>'+(r.audioIndex<0?'对照说明':'讨论方向')+'</b>'+esc(r.idea)+'</p>':'')+
     (r.note?'<p class="note"><b>对照备注</b>'+esc(r.note)+'</p>':'')+
     (parts.length?'<div class="links">'+parts.join('')+'</div>':'')+follow(r)+'</article>';
   }
-  function select(id){
+  function select(id,live=false){
     person=id;const n=visible.findIndex(p=>p.id===id),p=visible[n];
     for(const b of $('roster').querySelectorAll('button'))b.setAttribute('aria-current',String(Number(b.dataset.id)===person));
     const sel=$('roster').querySelector('[aria-current=true]');
@@ -1076,9 +1187,16 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     $('prev').onclick=()=>select(visible[n-1].id);$('next').onclick=()=>select(visible[n+1].id);
     cards.innerHTML=p.records.map(sheet).join('');
     flagRows();
+    if(live&&current&&p.records.some(r=>r.i===current.i)){
+      for(const el of cards.querySelectorAll('.sheet'))el.dataset.active=String(+el.dataset.i===current.i);
+      for(const el of cards.querySelectorAll('[data-clip]'))el.classList.toggle('active',+el.dataset.i===current.i&&el.dataset.clip===current.type);
+      return;
+    }
     const r=p.records[0];choose(r.i,clip(r.i,'video')?'video':'audio');
   }
   $('cards').onclick=e=>{
+    const rating=e.target.closest('[data-rate]');
+    if(rating){openGrade(+rating.dataset.rate);return}
     const box=e.target.closest('.follow');
     if(box){manageEntry(e,box);return}
     const b=e.target.closest('button[data-clip]');
@@ -1088,7 +1206,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     const i=+card.dataset.i;const visual=!!clip(i,'video');choose(i,visual?'video':'audio',visual);
   };
   $('roster').onclick=e=>{const b=e.target.closest('button');if(b)select(+b.dataset.id)};
-  function render(){
+  function render(live=false){
     const terms=$('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean).map(normalize),real=filters[filter][1];
     visible=ordered.map(p=>({...p,records:p.records.filter(r=>real(r)&&inScope(r,progressMode)&&terms.every(t=>r._text.includes(t)||records[r.i].text.includes(t)||p.name.includes(t)))})).filter(p=>p.records.length);
     if(filter===2){const priority=p=>Number(p.records.some(hot));visible.sort((p,q)=>priority(q)-priority(p));for(const p of visible)p.records.sort((r,t)=>Number(hot(t))-Number(hot(r)))}
@@ -1096,7 +1214,7 @@ h1{font-weight:700;font-size:24px;letter-spacing:.04em;line-height:1.3}
     Array.from(modeBar.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===filter)));
     $('found').textContent=visible.reduce((n,p)=>n+p.records.length,0)+' 条记录';
     $('roster').innerHTML=visible.map(p=>'<button class="person" data-id="'+p.id+'"><span class="idx">'+(p.id?pad(p.id):'共')+'</span><b>'+esc(p.name)+'</b>'+(p.records.some(hot)?'<span class="hot" aria-label="含10分项" title="含 10 分项"></span>':'')+'<span class="amt">'+(p.records.every(r=>r.audioIndex<0)?'<small>未定位</small>':p.records.length)+'</span></button>').join('');
-    select(visible.some(p=>p.id===person)?person:visible[0]?.id);
+    select(visible.some(p=>p.id===person)?person:visible[0]?.id,live);
   }
   function reset(id){progressMode='';$('progressFilter').value='';filter=0;person=id;$('search').value='';render()}
   function tab(theme){
